@@ -2,10 +2,12 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Link, useLocation } from 'react-router-dom';
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,32 +18,39 @@ const Navigation = () => {
   }, []);
 
   const navItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Home', href: '/' },
+    { name: 'About', href: '/about' },
+    { name: 'Projects', href: '/projects' },
+    { name: 'Contact', href: '/contact' },
   ];
 
   return (
     <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white/80 backdrop-blur-md shadow-sm' : 'bg-transparent'}`}>
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <a href="#" className="text-xl font-bold text-dark">Portfolio</a>
+          <Link to="/" className="text-xl font-bold text-dark">Abhaj Khan</Link>
           
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
-              <a
+              <Link
                 key={item.name}
-                href={item.href}
-                className="text-dark/80 hover:text-primary transition-colors duration-300"
+                to={item.href}
+                className={`text-dark/80 hover:text-primary transition-colors duration-300 ${
+                  location.pathname === item.href ? 'text-primary font-medium' : ''
+                }`}
               >
                 {item.name}
-              </a>
+              </Link>
             ))}
-            <Button className="bg-primary hover:bg-primary/90 text-white">
+            <a 
+              href="/resume.pdf" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="bg-primary hover:bg-primary/90 text-white py-2 px-4 rounded-md transition-colors"
+            >
               Resume
-            </Button>
+            </a>
           </div>
 
           {/* Mobile Navigation */}
@@ -58,18 +67,25 @@ const Navigation = () => {
           <div className="md:hidden absolute top-full left-0 right-0 bg-white/90 backdrop-blur-md shadow-lg animate-fade-in">
             <div className="flex flex-col space-y-4 p-6">
               {navItems.map((item) => (
-                <a
+                <Link
                   key={item.name}
-                  href={item.href}
-                  className="text-dark/80 hover:text-primary transition-colors duration-300"
+                  to={item.href}
+                  className={`text-dark/80 hover:text-primary transition-colors duration-300 ${
+                    location.pathname === item.href ? 'text-primary font-medium' : ''
+                  }`}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item.name}
-                </a>
+                </Link>
               ))}
-              <Button className="bg-primary hover:bg-primary/90 text-white w-full">
+              <a 
+                href="/resume.pdf" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="bg-primary hover:bg-primary/90 text-white py-2 px-4 rounded-md transition-colors text-center"
+              >
                 Resume
-              </Button>
+              </a>
             </div>
           </div>
         )}
