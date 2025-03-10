@@ -9,9 +9,12 @@ const Hero = () => {
         <div className="max-w-3xl mx-auto text-center space-y-8 animate-fade-up">
           <div className="space-y-2">
             <p className="text-primary font-medium">Full Stack Developer</p>
-            <h1 className="text-4xl md:text-6xl font-bold text-dark">
-              Creating digital experiences that matter
+            <h1 className="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-pink-600 to-blue-500 animate-gradient-x">
+              John Doe
             </h1>
+            <h2 className="text-4xl md:text-5xl font-bold text-dark mt-2">
+              Creating digital experiences that matter
+            </h2>
           </div>
           
           <p className="text-lg text-dark/60 max-w-2xl mx-auto">
