@@ -1,196 +1,103 @@
 
-import { 
-  Briefcase, 
-  GraduationCap, 
-  Award, 
-  Code, 
-  Database, 
-  Globe, 
-  GitBranch, 
-  Layers 
-} from 'lucide-react';
-import { Separator } from '@/components/ui/separator';
+import BackLink from '@/components/BackLink';
 
-const Skills = () => {
-  const skillCategories = [
+const About = () => {
+  const skills = [
+    { category: 'Languages', items: ['C', 'Python', 'C#', 'JavaScript', 'TypeScript'] },
+    { category: 'Frameworks', items: ['Django', 'Flask', '.NET Core', 'React', 'Next.js', 'Redux'] },
+    { category: 'Databases', items: ['MSSQL', 'PostgreSQL'] },
+    { category: 'Tools', items: ['Git', 'Docker', 'Postman', 'Agile'] },
+  ];
+
+  const experience = [
     {
-      title: "Back End Development",
-      icon: <Code className="h-5 w-5 text-primary" />,
-      skills: ["Python", "Django", "Flask"]
+      company: 'Kiebot Learning Solutions',
+      location: 'Kannur, Kerala',
+      roles: [
+        { title: 'Junior Software Engineer', period: 'May 2025 – Aug 2025' },
+        { title: 'Application Developer Trainee', period: 'Jan 2025 – Apr 2025' },
+      ],
     },
     {
-      title: "Databases",
-      icon: <Database className="h-5 w-5 text-primary" />,
-      skills: ["MySQL", "PostgreSQL"]
+      company: 'Upcode Software Labs',
+      location: 'Malappuram, Kerala',
+      roles: [
+        { title: 'Full Stack Developer Intern', period: 'Aug 2024 – Jan 2025' },
+      ],
     },
-    {
-      title: "Front End Development",
-      icon: <Globe className="h-5 w-5 text-primary" />,
-      skills: ["Next.js", "React.js", "Redux", "TypeScript", "Bootstrap", "HTML", "CSS"]
-    },
-    {
-      title: "Version Control",
-      icon: <GitBranch className="h-5 w-5 text-primary" />,
-      skills: ["Git", "GitHub", "GitLab"]
-    },
-    {
-      title: "Other Tools & Methodologies",
-      icon: <Layers className="h-5 w-5 text-primary" />,
-      skills: ["Postman", "Agile", "Scrum", "CI/CD"]
-    }
+  ];
+
+  const education = [
+    { degree: 'Master of Computer Applications', school: 'TKM College of Engineering, Kollam', period: '2025 – 2027' },
+    { degree: 'Bachelor of Computer Applications', school: 'University of Calicut', period: '2022 – 2025' },
   ];
 
   return (
-    <div className="grid md:grid-cols-2 gap-8">
-      {skillCategories.map((category, index) => (
-        <div key={index} className="glass-effect p-6 rounded-lg animate-fade-up" style={{ animationDelay: `${index * 100}ms` }}>
-          <div className="flex items-center gap-2 mb-4">
-            {category.icon}
-            <h3 className="font-semibold text-lg">{category.title}</h3>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {category.skills.map((skill, i) => (
-              <span key={i} className="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">
-                {skill}
-              </span>
-            ))}
-          </div>
+    <div className="min-h-screen p-6 sm:p-12 page-enter">
+      <div className="max-w-3xl mx-auto">
+        <BackLink />
+
+        <h1 className="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tighter mb-2">About</h1>
+        <div className="stripes w-full h-3 mb-8" />
+
+        <p className="font-mono text-base sm:text-lg leading-relaxed mb-12 text-foreground/80">
+          I'm a software developer from Kerala, India — building APIs, crafting UIs, and shipping products.
+          I work across the stack with Django, .NET Core, React, and Next.js. Currently pursuing my MCA at TKM College of Engineering.
+        </p>
+
+        {/* Experience */}
+        <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight mb-6">Experience</h2>
+        <div className="space-y-6 mb-12">
+          {experience.map((exp, i) => (
+            <div key={i} className="retro-border p-5 sm:p-6 bg-card">
+              <h3 className="font-display font-bold text-lg sm:text-xl">{exp.company}</h3>
+              <p className="font-mono text-xs text-muted-foreground italic mb-3">{exp.location}</p>
+              {exp.roles.map((role, j) => (
+                <div key={j} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
+                  <span className="font-mono text-sm">{role.title}</span>
+                  <span className="font-mono text-xs text-muted-foreground">{role.period}</span>
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
-      ))}
-    </div>
-  );
-};
 
-const Education = () => {
-  return (
-    <div className="space-y-6">
-      <div className="glass-effect p-6 rounded-lg animate-fade-up">
-        <div className="flex items-start gap-4">
-          <GraduationCap className="h-6 w-6 text-primary mt-1" />
-          <div>
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
-              <h3 className="font-semibold text-lg">University of Calicut</h3>
-              <span className="text-dark/60 text-sm">Aug 2022 – Mar 2025</span>
+        {/* Skills */}
+        <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight mb-6">Skills</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+          {skills.map((group, i) => (
+            <div key={i} className="retro-border p-5 bg-card">
+              <h3 className="font-display font-bold text-base mb-3">{group.category}</h3>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((item, j) => (
+                  <span key={j} className="font-mono text-xs px-3 py-1 retro-border bg-background">
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
-            <p className="text-dark/80">Bachelor of Computer Applications</p>
-            <p className="text-dark/60 text-sm">Calicut, Kerala</p>
-          </div>
+          ))}
         </div>
-      </div>
-    </div>
-  );
-};
 
-const Experience = () => {
-  return (
-    <div className="space-y-6">
-      <div className="glass-effect p-6 rounded-lg animate-fade-up">
-        <div className="flex items-start gap-4">
-          <Briefcase className="h-6 w-6 text-primary mt-1" />
-          <div>
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
-              <h3 className="font-semibold text-lg">Upcode Software Labs</h3>
-              <span className="text-dark/60 text-sm">August 2024 – Present</span>
+        {/* Education */}
+        <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight mb-6">Education</h2>
+        <div className="space-y-4 mb-12">
+          {education.map((edu, i) => (
+            <div key={i} className="retro-border p-5 bg-card">
+              <h3 className="font-display font-bold text-base">{edu.degree}</h3>
+              <p className="font-mono text-xs text-muted-foreground">{edu.school} · {edu.period}</p>
             </div>
-            <p className="font-medium text-dark/80">Full Stack Developer Intern</p>
-            <p className="text-dark/60 text-sm mb-4">Malappuram, Kerala</p>
-            <ul className="space-y-2">
-              <li className="flex gap-2">
-                <span className="text-primary">•</span>
-                <span>Designed and implemented a responsive e-commerce application using Next.js and Bootstrap.</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-primary">•</span>
-                <span>Developed and optimized RESTful APIs using Django and PostgreSQL to improve data retrieval efficiency.</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-primary">•</span>
-                <span>Applied React.js, Redux, and Bootstrap in multiple projects to build scalable and user-friendly applications.</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-primary">•</span>
-                <span>Improved code maintainability and collaboration by using Git for version control and code reviews.</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-primary">•</span>
-                <span>Participated in Agile development cycles with daily stand-ups and sprint planning, ensuring timely project delivery.</span>
-              </li>
-            </ul>
-          </div>
+          ))}
         </div>
-      </div>
-    </div>
-  );
-};
 
-const Achievements = () => {
-  return (
-    <div className="space-y-6">
-      <div className="glass-effect p-6 rounded-lg animate-fade-up">
-        <div className="flex items-start gap-4">
-          <Award className="h-6 w-6 text-primary mt-1" />
-          <div className="space-y-4">
-            <div>
-              <h3 className="font-semibold text-lg">Artificial Intelligence Fundamentals</h3>
-              <p className="text-dark/60">IBM SkillsBuild (Jan 2025)</p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg">Scholarship Winner</h3>
-              <p className="text-dark/60">Full Stack Development Master Internship at Upcode Software Labs (July 2024)</p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg">24hr Inter-College Hackathon Participant</h3>
-              <p className="text-dark/60">SAFI Institute of Advanced Study (Feb 2025)</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-const About = () => {
-  return (
-    <div className="min-h-screen pt-24 pb-16">
-      <div className="container px-6">
-        <div className="max-w-4xl mx-auto space-y-16">
-          <div className="space-y-4">
-            <h1 className="text-3xl md:text-4xl font-bold">About Me</h1>
-            <p className="text-lg text-dark/70">
-              I'm a passionate Full Stack Developer with experience in building modern web applications
-              using a variety of technologies. Currently, I'm a Full Stack Developer Intern at Upcode Software Labs
-              where I develop responsive e-commerce applications and RESTful APIs.
-            </p>
-          </div>
-
-          <div className="space-y-8">
-            <h2 className="text-2xl font-bold">Experience</h2>
-            <Experience />
-          </div>
-
-          <div className="space-y-8">
-            <h2 className="text-2xl font-bold">Technical Skills</h2>
-            <Skills />
-          </div>
-
-          <div className="space-y-8">
-            <h2 className="text-2xl font-bold">Education</h2>
-            <Education />
-          </div>
-
-          <div className="space-y-8">
-            <h2 className="text-2xl font-bold">Certifications & Achievements</h2>
-            <Achievements />
-          </div>
-
-          <div className="space-y-4">
-            <h2 className="text-2xl font-bold">Interests</h2>
-            <div className="flex flex-wrap gap-3">
-              <span className="bg-primary/10 text-primary px-4 py-2 rounded-full">Machine Learning & AI</span>
-              <span className="bg-primary/10 text-primary px-4 py-2 rounded-full">UI/UX & Web Designing</span>
-              <span className="bg-primary/10 text-primary px-4 py-2 rounded-full">Web & App Development</span>
-            </div>
-          </div>
+        {/* Interests */}
+        <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight mb-6">Interests</h2>
+        <div className="flex flex-wrap gap-3 mb-8">
+          {['Machine Learning & AI', 'UI/UX Design', 'Web Development', 'Open Source'].map((interest, i) => (
+            <span key={i} className="font-mono text-sm px-4 py-2 bg-primary text-primary-foreground retro-border">
+              {interest}
+            </span>
+          ))}
         </div>
       </div>
     </div>

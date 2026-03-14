@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Syne:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,37 +7,111 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --background: 68 100% 80%;
+    --foreground: 252 100% 22%;
+    --card: 68 100% 85%;
+    --card-foreground: 252 100% 22%;
+    --popover: 68 100% 85%;
+    --popover-foreground: 252 100% 22%;
+    --primary: 252 100% 35%;
+    --primary-foreground: 68 100% 80%;
+    --secondary: 340 90% 55%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 68 60% 70%;
+    --muted-foreground: 252 40% 40%;
+    --accent: 160 80% 45%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
+    --border: 252 100% 22%;
+    --input: 252 60% 50%;
+    --ring: 252 100% 35%;
     --radius: 0.5rem;
   }
 
   * {
-    @apply border-border scroll-smooth;
+    @apply border-border;
   }
 
   body {
-    @apply bg-background text-foreground font-['Inter'];
+    @apply bg-background text-foreground;
+    font-family: 'Space Mono', monospace;
+  }
+
+  ::selection {
+    background: hsl(252 100% 35%);
+    color: hsl(68 100% 80%);
   }
 }
 
-.glass-effect {
-  @apply bg-white/50 backdrop-blur-lg border border-white/20;
+.font-display {
+  font-family: 'Syne', sans-serif;
+}
+
+.font-mono {
+  font-family: 'Space Mono', monospace;
+}
+
+/* Thick retro border */
+.retro-border {
+  border: 3px solid hsl(var(--foreground));
+}
+
+/* Link hover with underline animation */
+.creative-link {
+  position: relative;
+  display: inline-block;
+}
+
+.creative-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: hsl(var(--secondary));
+  transition: width 0.3s ease;
+}
+
+.creative-link:hover::after {
+  width: 100%;
+}
+
+/* Striped decorative element */
+.stripes {
+  background: repeating-linear-gradient(
+    0deg,
+    hsl(var(--foreground)),
+    hsl(var(--foreground)) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+/* Page transition */
+.page-enter {
+  animation: pageSlideIn 0.4s ease-out;
+}
+
+@keyframes pageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Wiggle animation for icons */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+.hover-wiggle:hover {
+  animation: wiggle 0.4s ease;
 }
