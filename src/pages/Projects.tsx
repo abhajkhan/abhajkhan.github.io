@@ -1,203 +1,175 @@
 
-import { ArrowUpRight } from 'lucide-react';
-import BackLink from '@/components/BackLink';
+import {
+  ArrowUpRight,
+  Bot,
+  Calculator,
+  Gem,
+  MapPin,
+  MessageCircle,
+  QrCode,
+  ShoppingBag,
+  ShoppingCart,
+  Smartphone,
+  Store,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+
+type ProjectTone = "mint" | "sun" | "rose" | "paper";
 
 interface Project {
   title: string;
   description: string;
   tech: string[];
-  github?: string;
+  github: string;
+  icon: LucideIcon;
+  tone: ProjectTone;
+  caption: string;
 }
 
 const projects: Project[] = [
   {
-    title: 'Gigger',
-    description:
-      'A full-featured local gig marketplace connecting task posters with nearby gig workers. Includes role-based accounts with identity/phone verification, city-based discovery, a complete application → approval → completion workflow, in-app notifications, and post-job reviews/ratings to build trust and accountability.',
-    tech: [
-      'Django 5',
-      'PostgreSQL',
-      'Bootstrap',
-      'Twilio (SMS verification)',
-    ],
-    github: 'https://github.com/abhajkhan/gigger-the-project',
+    title: "Gigger",
+    description: "A neighborhood marketplace for people posting small gigs and the local workers ready to take them on—with applications, job hand-offs, and reviews.",
+    tech: ["Django 5", "PostgreSQL", "Twilio"],
+    github: "https://github.com/abhajkhan/gigger-the-project",
+    icon: Users,
+    tone: "mint",
+    caption: "people, tasks & trust",
   },
-
   {
-    title: 'goodGoods',
-    description:
-      'A modern e-commerce frontend built with Next.js (App Router) featuring product discovery, category browsing, dynamic product detail pages, and a fully working cart (add/remove/update quantities + totals). Clean component structure with a services layer for API consumption and a Cart context for state management.',
-    tech: [
-      'Next.js 15 (App Router)',
-      'React 19',
-      'Bootstrap 5',
-      'React-Bootstrap',
-    ],
-    github: 'https://github.com/abhajkhan/goodGoods',
+    title: "goodGoods",
+    description: "A modern shopfront with category browsing, product pages, and a cart that keeps quantities and totals in sync.",
+    tech: ["Next.js 15", "React 19", "Bootstrap 5"],
+    github: "https://github.com/abhajkhan/goodGoods",
+    icon: ShoppingBag,
+    tone: "sun",
+    caption: "a little shop, well made",
   },
-
   {
-    title: 'Fera Gold & Diamonds',
-    description:
-      'A production-style brand website built with Next.js, optimized for performance and modern UI. Uses a component-driven approach with Tailwind CSS and integrates Vercel Blob for handling/storing media assets—ideal for a premium product showcase experience.',
-    tech: [
-      'Next.js 15',
-      'React 19',
-      'Tailwind CSS',
-      'PostCSS',
-      'Vercel Blob',
-    ],
-    github: 'https://github.com/abhajkhan/feragoldanddiamonds',
+    title: "Fera Gold & Diamonds",
+    description: "A polished jewellery storefront that gives products room to shine, built with a component-driven Next.js front end and managed media.",
+    tech: ["Next.js 15", "Tailwind CSS", "Vercel Blob"],
+    github: "https://github.com/abhajkhan/feragoldanddiamonds",
+    icon: Gem,
+    tone: "rose",
+    caption: "made to let the details shine",
   },
-
   {
-    title: 'Haajar Itto (Lab Attendance Kiosk)',
-    description:
-      'A centralized kiosk-based lab attendance system designed to prevent proxy attendance. Faculty create sessions and students check-in/out via QR/Barcode scanning; the system logs attendance with full session context, supports late check-in reason capture, and enables reporting/export for auditing.',
-    tech: [
-      'Python',
-      'Tkinter',
-      'ttkbootstrap',
-      'SQLAlchemy',
-      'SQL (SQLite/MySQL-ready)',
-      'OpenCV',
-      'pyzbar (QR/Barcode scanning)',
-      'Pandas',
-      'ReportLab',
-      'PyInstaller',
-    ],
-    github: 'https://github.com/abhajkhan/haajar-app',
+    title: "Haajar Itto",
+    description: "A shared lab kiosk for QR and barcode attendance, late check-ins, and tidy reporting—built around a straightforward check-in flow.",
+    tech: ["Python", "Tkinter", "SQLAlchemy"],
+    github: "https://github.com/abhajkhan/haajar-app",
+    icon: QrCode,
+    tone: "paper",
+    caption: "lab check-in, simplified",
   },
-
   {
-    title: 'Leavolii',
-    description:
-      'An AI-powered leave-letter generator chatbot with a simple, fast Streamlit UI. Collects user intent/details and generates polished leave letters instantly—built for a smooth non-technical user experience and rapid iteration.',
-    tech: [
-      'Python',
-      'Streamlit',
-      'OpenAI API',
-      'Pandas',
-    ],
-    github: 'https://github.com/abhajkhan/Leavolii',
+    title: "Leavolii",
+    description: "A small assistant that turns a few details into a ready-to-use leave letter through a simple, chat-like flow.",
+    tech: ["Python", "Streamlit", "OpenAI API"],
+    github: "https://github.com/abhajkhan/Leavolii",
+    icon: MessageCircle,
+    tone: "mint",
+    caption: "a helpful note, made together",
   },
-
   {
-    title: 'Smart Campus Agent',
-    description:
-      'An AI agent platform for campus-style workflows, combining an API backend with a lightweight Streamlit interface. Built to support tool-using assistant flows (LLM + function-like reasoning) and expose endpoints for structured interactions.',
-    tech: [
-      'Python',
-      'FastAPI',
-      'Uvicorn',
-      'Pydantic',
-      'PydanticAI',
-      'Streamlit',
-      'Groq API',
-      'Jinja2',
-    ],
-    github: 'https://github.com/abhajkhan/smart-campus-agent',
+    title: "Smart Campus Agent",
+    description: "A campus-style assistant pairing a Python API with a lightweight interface for tool-supported, structured requests.",
+    tech: ["Python", "FastAPI", "PydanticAI"],
+    github: "https://github.com/abhajkhan/smart-campus-agent",
+    icon: Bot,
+    tone: "sun",
+    caption: "small tools, useful answers",
   },
-
   {
-    title: 'Karakkambi UI',
-    description:
-      'A modern, fast React UI built with Vite and TypeScript, designed as a deployable web client. Includes PWA support (offline-capable caching strategy), API integration via Axios, and real-time communication support via Socket.IO—ready for building app-like web experiences.',
-    tech: [
-      'React 19',
-      'Vite',
-      'Tailwind CSS',
-      'Axios',
-      'Socket.IO Client',
-      'PWA (vite-plugin-pwa)',
-    ],
-    github: 'https://github.com/abhajkhan/karakkambi-ui',
+    title: "Karakkambi UI",
+    description: "A React client with offline support, API-connected screens, and real-time communication for app-like web experiences.",
+    tech: ["React 19", "Vite", "Socket.IO"],
+    github: "https://github.com/abhajkhan/karakkambi-ui",
+    icon: Smartphone,
+    tone: "rose",
+    caption: "web with an app-like feel",
   },
-
   {
-    title: 'NexaRoad Backend',
-    description:
-      'A Django REST backend for a location-based roadside assistance platform. Exposes APIs to list service providers near a latitude/longitude and provides a catalog of services (fuel, towing, puncture, ambulance, etc.), leveraging geospatial calculations for proximity-based discovery.',
-    tech: [
-      'Django 5',
-      'Django REST Framework',
-      'Geopy',
-    ],
-    github: 'https://github.com/abhajkhan/NexaRoad-backend',
+    title: "NexaRoad Backend",
+    description: "A roadside assistance API for finding nearby service providers and exploring services such as towing, fuel, and puncture repair.",
+    tech: ["Django 5", "Django REST", "Geopy"],
+    github: "https://github.com/abhajkhan/NexaRoad-backend",
+    icon: MapPin,
+    tone: "paper",
+    caption: "help, closer to the road",
   },
-
   {
-    title: 'Employee Package API',
-    description:
-      'A backend API that computes and updates employee compensation packages. Provides endpoints to retrieve salary breakdown details and update compensation inputs (CTC, allowance percentages, etc.), returning structured JSON suitable for payroll/HR integrations.',
-    tech: ['Python', 'REST API', 'JSON API design'],
-    github: 'https://github.com/abhajkhan/task-abhajkhan-api',
+    title: "Employee Package API",
+    description: "An API for calculating and updating compensation packages, returning clear breakdowns for payroll and HR workflows.",
+    tech: ["Python", "REST API", "JSON"],
+    github: "https://github.com/abhajkhan/task-abhajkhan-api",
+    icon: Calculator,
+    tone: "mint",
+    caption: "the numbers, made clearer",
   },
-
   {
-    title: 'Ecomm.in',
-    description:
-      'A Django-based full-stack e-commerce web application showcasing a classic server-rendered shopping flow. Built as a learning/full-stack project with Django’s MVC structure, templates, and database-backed models to support product browsing and core commerce functionality.',
-    tech: ['Python', 'Django', 'HTML', 'CSS', 'Bootstrap', 'SQL Database'],
-    github: 'https://github.com/abhajkhan/Ecomm.in',
+    title: "Ecomm.in",
+    description: "A classic Django shopping flow for browsing products and exploring the building blocks of a full-stack store.",
+    tech: ["Python", "Django", "Bootstrap"],
+    github: "https://github.com/abhajkhan/Ecomm.in",
+    icon: Store,
+    tone: "sun",
+    caption: "browse, discover, shop",
   },
-
   {
-    title: 'React E-commerce (Redux Toolkit)',
-    description:
-      'A React-based e-commerce UI focused on state management patterns with Redux Toolkit. Implements typical storefront flows (catalog, cart interactions, UI components) and demonstrates scalable front-end architecture with a predictable global store.',
-    tech: ['React', 'Redux Toolkit', 'Bootstrap', 'JavaScript'],
-    github: 'https://github.com/abhajkhan/react-ecommerce-project',
+    title: "React E-commerce",
+    description: "A React storefront centered on a Redux Toolkit cart and the state patterns behind everyday shopping.",
+    tech: ["React", "Redux Toolkit", "JavaScript"],
+    github: "https://github.com/abhajkhan/react-ecommerce-project",
+    icon: ShoppingCart,
+    tone: "rose",
+    caption: "a cart with good state of mind",
   },
 ];
 
-const Projects = () => {
-  return (
-    <div className="min-h-screen p-6 sm:p-12 page-enter">
-      <div className="max-w-3xl mx-auto">
-        <BackLink />
+const Projects = () => (
+  <section className="projects-page" aria-labelledby="projects-title">
+    <div className="projects-heading-row">
+      <div>
+        <p className="section-kicker">A few things from my workbench</p>
+        <h1 className="page-heading" id="projects-title">Made with <em>care.</em></h1>
+        <p className="page-intro">A mix of useful products, playful experiments, and the behind-the-scenes bits that make them work.</p>
+      </div>
+      <span className="project-count">{projects.length} projects · and counting</span>
+    </div>
 
-        <h1 className="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tighter mb-2">Work</h1>
-        <div className="stripes w-full h-3 mb-8" />
+    <div className="project-grid">
+      {projects.map((project, index) => {
+        const ProjectIcon = project.icon;
 
-        <p className="font-mono text-base sm:text-lg leading-relaxed mb-12 text-foreground/80">
-          Things I've built — from e-commerce platforms to gig economies.
-        </p>
-
-        <div className="space-y-6">
-          {projects.map((project, i) => (
-            <div key={i} className="retro-border p-6 sm:p-8 bg-card group hover:bg-primary hover:text-primary-foreground transition-colors duration-300">
-              <div className="flex items-start justify-between gap-4 mb-4">
-                <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight">
-                  {project.title}
-                </h2>
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 font-mono text-xs shrink-0 opacity-70 group-hover:opacity-100 transition-opacity"
-                  >
-                    view <ArrowUpRight className="w-3 h-3" />
-                  </a>
-                )}
+        return (
+          <article className="project-card" key={project.title}>
+            <div className={`project-art project-art--${project.tone}`} aria-hidden="true">
+              <span className="project-art-index">{String(index + 1).padStart(2, "0")}</span>
+              <ProjectIcon className="project-art-icon" />
+              <span className="project-art-caption">{project.caption}</span>
+            </div>
+            <div className="project-info">
+              <div className="project-title-row">
+                <h2 className="project-title">{project.title}</h2>
+                <a className="project-link" href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`}>
+                  GitHub <ArrowUpRight aria-hidden="true" size={14} />
+                </a>
               </div>
-              <p className="font-mono text-sm leading-relaxed mb-5 opacity-80">
-                {project.description}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {project.tech.map((t, j) => (
-                  <span key={j} className="font-mono text-xs px-3 py-1 retro-border bg-background text-foreground">
-                    {t}
-                  </span>
+              <p className="project-description">{project.description}</p>
+              <div className="project-tags" aria-label="Technologies used">
+                {project.tech.map((technology) => (
+                  <span className="project-tag" key={technology}>{technology}</span>
                 ))}
               </div>
             </div>
-          ))}
-        </div>
-      </div>
+          </article>
+        );
+      })}
     </div>
-  );
-};
+  </section>
+);
 
 export default Projects;

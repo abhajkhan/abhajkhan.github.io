@@ -1,93 +1,59 @@
 
-import { Link } from 'react-router-dom';
-import { Code, Briefcase, Award, Mail, Github, Linkedin, FileText } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 
-const NavIcon = ({ to, icon: Icon, label, className = '' }: { to: string; icon: any; label: string; className?: string }) => (
-  <Link
-    to={to}
-    className={`group flex flex-col items-center gap-1 hover-wiggle ${className}`}
-  >
-    <div className="w-14 h-14 sm:w-16 sm:h-16 retro-border rounded-sm flex items-center justify-center bg-background transition-all group-hover:bg-primary group-hover:text-primary-foreground">
-      <Icon className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={2.5} />
-    </div>
-    <span className="font-mono text-xs sm:text-sm italic text-foreground/80 group-hover:text-primary transition-colors">{label}</span>
-  </Link>
-);
+const portraitUrl = "/__l5e/assets-v1/a63a2778-f1bc-4cb2-b96a-0ba193b1ae5b/abhaj-closeup.jpg";
 
-const ExternalIcon = ({ href, icon: Icon, label }: { href: string; icon: any; label: string }) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="group flex flex-col items-center gap-1 hover-wiggle"
-  >
-    <div className="w-14 h-14 sm:w-16 sm:h-16 retro-border rounded-sm flex items-center justify-center bg-background transition-all group-hover:bg-primary group-hover:text-primary-foreground">
-      <Icon className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={2.5} />
-    </div>
-    <span className="font-mono text-xs sm:text-sm italic text-foreground/80 group-hover:text-primary transition-colors">{label}</span>
-  </a>
-);
+const Index = () => (
+  <section className="home-page" aria-labelledby="home-title">
+    <div className="home-copy">
+      <p className="home-kicker">
+        <Sparkles aria-hidden="true" className="home-kicker-icon" />
+        A developer with a curious streak
+      </p>
 
-const Index = () => {
-  return (
-    <div className="h-screen w-screen flex items-center justify-center overflow-hidden relative p-4 sm:p-8">
-      {/* Corner border decoration */}
-      <div className="absolute inset-3 sm:inset-6 border-[3px] border-foreground rounded-sm pointer-events-none" />
+      <h1 className="home-title" id="home-title">
+        <span className="name-gradient">Abhaj Khan</span>
+        <span className="home-title-line">Full-stack developer<br />with a soft spot for details.</span>
+      </h1>
 
-      <div className="relative z-10 flex flex-col items-center gap-6 sm:gap-8 max-w-4xl w-full">
-        {/* Navigation icons row */}
-        <div className="flex items-end gap-4 sm:gap-8 flex-wrap justify-center">
-          <NavIcon to="/about" icon={Code} label="about" />
-          <NavIcon to="/projects" icon={Briefcase} label="work" />
-          <NavIcon to="/certifications" icon={Award} label="certs" />
-          <ExternalIcon href="https://github.com/abhajkhan" icon={Github} label="github" />
-          <ExternalIcon href="https://linkedin.com/in/abhajkhan" icon={Linkedin} label="linkedin" />
-        </div>
+      <p className="home-description">
+        I turn good ideas into thoughtful websites, useful tools, and digital experiences that feel a little more human.
+      </p>
 
-        {/* Big name */}
-        <div className="text-center space-y-1">
-          <h1 className="font-display font-extrabold text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tighter text-foreground leading-none uppercase">
-            Abhaj
-          </h1>
-          {/* Decorative stripes */}
-          <div className="flex items-center gap-2 justify-center">
-            <div className="stripes w-16 sm:w-24 h-6 sm:h-8" />
-            <div className="h-6 sm:h-8 w-1 bg-secondary" />
-            <div className="stripes w-16 sm:w-24 h-6 sm:h-8" />
-          </div>
-          <h1 className="font-display font-extrabold text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tighter text-foreground leading-none uppercase">
-            Khan
-          </h1>
-        </div>
+      <div className="home-actions">
+        <Button asChild size="lg" className="button-primary">
+          <Link to="/projects">See what I make <ArrowDownRight aria-hidden="true" /></Link>
+        </Button>
+        <Link className="home-about-link" to="/about">
+          A little about me <ArrowRight aria-hidden="true" size={15} />
+        </Link>
+      </div>
 
-        {/* Subtitle */}
-        <p className="font-display font-bold text-lg sm:text-2xl md:text-3xl tracking-wide text-foreground uppercase">
-          Software Developer
-        </p>
-
-        {/* Bottom row */}
-        <div className="flex items-end gap-4 sm:gap-8 flex-wrap justify-center">
-          <NavIcon to="/contact" icon={Mail} label="email" />
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex flex-col items-center gap-1 hover-wiggle"
-          >
-            <div className="w-14 h-14 sm:w-16 sm:h-16 retro-border rounded-sm flex items-center justify-center bg-background transition-all group-hover:bg-secondary group-hover:text-secondary-foreground">
-              <FileText className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={2.5} />
-            </div>
-            <span className="font-mono text-xs sm:text-sm italic text-foreground/80 group-hover:text-secondary transition-colors">resume</span>
-          </a>
-        </div>
-
-        {/* Tagline */}
-        <p className="font-mono text-xs sm:text-sm text-muted-foreground italic text-center">
-          powered by chai & curiosity <span className="text-secondary">(not a sponsor, but I wish)</span>
-        </p>
+      <div className="home-socials" aria-label="Social profiles">
+        <span>Elsewhere:</span>
+        <a href="https://github.com/abhajkhan" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/abhajkhan" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
-  );
-};
+
+    <figure className="portrait-stage">
+      <div className="portrait-backdrop" aria-hidden="true" />
+      <Sparkles aria-hidden="true" className="portrait-sparkle portrait-sparkle-one" />
+      <Sparkles aria-hidden="true" className="portrait-sparkle portrait-sparkle-two" />
+      <img
+        className="home-portrait"
+        src={portraitUrl}
+        alt="Cartoon portrait of Abhaj wearing glasses and a pink patterned shirt"
+      />
+      <div className="portrait-sticker" aria-hidden="true">
+        <Sparkles />
+        <span>code<br />chai<br />repeat</span>
+      </div>
+      <figcaption className="portrait-caption">the friendly face behind the code</figcaption>
+    </figure>
+  </section>
+);
 
 export default Index;
