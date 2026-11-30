@@ -2,8 +2,7 @@
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-
-const portraitUrl = "/__l5e/assets-v1/963f964a-739c-4b25-a686-30db644e6e69/abhaj-full-portrait.jpg";
+import { portfolioAssets } from "@/lib/portfolioAssets";
 
 const capabilities = [
   "Web apps that feel easy to use",
@@ -39,7 +38,7 @@ const About = () => (
         <span className="about-doodle" aria-hidden="true">✳</span>
         <img
           className="about-portrait"
-          src={portraitUrl}
+          src={portfolioAssets.fullPortrait}
           alt="Full-body cartoon illustration of Abhaj in a pink patterned shirt"
         />
         <figcaption className="about-note">

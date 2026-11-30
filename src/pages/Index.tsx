@@ -2,8 +2,7 @@
 import { ArrowDownRight, ArrowRight, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-
-const portraitUrl = "/__l5e/assets-v1/a63a2778-f1bc-4cb2-b96a-0ba193b1ae5b/abhaj-closeup.jpg";
+import { portfolioAssets } from "@/lib/portfolioAssets";
 
 const Index = () => (
   <section className="home-page" aria-labelledby="home-title">
@@ -24,10 +23,10 @@ const Index = () => (
 
       <div className="home-actions">
         <Button asChild size="lg" className="button-primary">
-          <Link to="/projects">See what I make <ArrowDownRight aria-hidden="true" /></Link>
+          <Link to="/projects">My work <ArrowDownRight aria-hidden="true" /></Link>
         </Button>
         <Link className="home-about-link" to="/about">
-          A little about me <ArrowRight aria-hidden="true" size={15} />
+          About me <ArrowRight aria-hidden="true" size={15} />
         </Link>
       </div>
 
@@ -44,7 +43,7 @@ const Index = () => (
       <Sparkles aria-hidden="true" className="portrait-sparkle portrait-sparkle-two" />
       <img
         className="home-portrait"
-        src={portraitUrl}
+        src={portfolioAssets.closeup}
         alt="Cartoon portrait of Abhaj wearing glasses and a pink patterned shirt"
       />
       <div className="portrait-sticker" aria-hidden="true">
