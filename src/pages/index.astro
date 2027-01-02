@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ResponsiveImage from '../components/ResponsiveImage.astro';
 ---
 <BaseLayout title="Abhaj Khan | Independent software developer" pageClass="page-home" showOpening>
 <section class="landing wrap" aria-labelledby="hero-title">
@@ -7,11 +8,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p class="kicker">Hello, I’m Abhaj!</p>
     <h1 id="hero-title">I make the<br>hard parts<br>feel <em>simple.</em></h1>
     <p class="intro">I build websites and software that make everyday work easier.</p>
-    <div class="actions"><a class="button" href="/work.html">See my work</a><a class="text-link" href="/contact.html">Say hello</a></div>
+    <div class="actions"><a class="button" href="/work.html" data-astro-prefetch>See my work</a><a class="text-link" href="/contact.html" data-astro-prefetch>Say hello</a></div>
   </div>
   <figure class="garden">
     <div class="portrait-shadow" aria-hidden="true"></div>
-    <img class="portrait" src="/abhaj-closeup.jpg" alt="Cartoon portrait of Abhaj wearing glasses and a pink patterned shirt" width="1600" height="1600" fetchpriority="high">
+    <ResponsiveImage class="portrait" src="/abhaj-closeup.jpg" alt="Cartoon portrait of Abhaj wearing glasses and a pink patterned shirt" fetchpriority="high" sizes="(max-width: 370px) min(49vw, 18svh), (max-width: 760px) min(52vw, 23svh), min(40vw, 41svh, 390px)" />
   </figure>
 </section>
 </BaseLayout>

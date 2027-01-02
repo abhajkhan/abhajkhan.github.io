@@ -45,6 +45,24 @@ for (const name of pages) {
     assert.match(html, /href="\/style\.css"/, name + ': stylesheet link');
     assert.match(html, /<script\b(?=[^>]*src="\/motion\.js")(?=[^>]*\bdefer\b)[^>]*>/, name + ': deferred animation script');
   }
+  // Confirm responsive candidates are present in the static output. Original
+  // src and full-resolution links are checked below just like other assets.
+  for (const image of html.matchAll(/<img\b[^>]*>/g)) {
+    const tag = image[0];
+    assert.match(tag, /\bwidth="\d+"/, name + ': image width');
+    assert.match(tag, /\bheight="\d+"/, name + ': image height');
+    const srcset = tag.match(/\bsrcset="([^"]+)"/)?.[1];
+    assert.ok(srcset, name + ': responsive image candidates');
+    assert.match(tag, /\bsizes="[^"]+"/, name + ': responsive image sizes');
+    for (const candidate of srcset.split(',')) {
+      const [url, descriptor] = candidate.trim().split(/\s+/);
+      assert.match(descriptor, /^\d+w$/, name + ': responsive width descriptor');
+      assert.ok(url.startsWith('/'), name + ': local image candidate');
+      const path = resolve(root, '.' + url);
+      assert.ok(path.startsWith(root + sep), 'Expected an internal image path');
+      assert.ok((await stat(path)).isFile(), name + ': missing image candidate ' + url);
+    }
+  }
   // Inspect same-site links and assets. External destinations are not contacted.
   for (const match of html.matchAll(/\b(?:src|href)="(\/[^"]*)"/g)) {
     const url = new URL(match[1], 'https://abhajkhan.me');
@@ -65,4 +83,4 @@ for (const file of await walk(publicRoot)) {
   assert.deepEqual(await readFile(resolve(root, name)), await readFile(file), name + ': asset changed during build');
 }
 assert.equal((await readFile(resolve(root, 'CNAME'), 'utf8')).trim(), 'abhajkhan.me');
-console.log('Verified six HTML routes, root-relative links and fragments, original assets, shared layout hooks, navigation, animation script, and custom domain.');
+console.log('Verified six HTML routes, root-relative links and fragments, original assets, responsive image candidates, shared layout hooks, navigation, animation script, and custom domain.');

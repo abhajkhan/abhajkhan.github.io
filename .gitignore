@@ -4,3 +4,7 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Build-time responsive previews (originals remain tracked).
+public/assets/responsive/
+src/generated/

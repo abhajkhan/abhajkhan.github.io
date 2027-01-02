@@ -361,16 +361,19 @@ details p { padding-top: .6rem; }
 @keyframes sway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation: page-out .22s ease-in both; }
-  ::view-transition-new(root) { animation: page-hop .58s cubic-bezier(.15,.8,.28,1) both; }
+  /* Keep the header anchored and use lightweight transform/opacity motion. */
+  .site-head { view-transition-name: site-header; }
+  ::view-transition-group(root),::view-transition-group(site-header) { animation-duration: .34s; }
+  ::view-transition-old(root) { animation: page-out .34s cubic-bezier(.2,.7,.2,1) both; }
+  ::view-transition-new(root) { animation: page-hop .34s cubic-bezier(.2,.7,.2,1) both; }
   .project.arrive,.building-grid article.arrive { animation: page-in .55s cubic-bezier(.2,.7,.2,1) both; }
-  .site-head nav { animation: tabs-in .53s cubic-bezier(.2,1.5,.6,1) both; }
+  :root:not(.page-transitioned) .site-head nav { animation: tabs-in .53s cubic-bezier(.2,1.5,.6,1) both; }
 }
 @keyframes page-in { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes page-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes page-out { to { opacity: 0; transform: translateY(-4px); } }
 @keyframes page-hop {
-  from { clip-path: inset(100% 0 0 0 round 55% 55% 0 0); transform: translateY(14px); }
-  to { clip-path: inset(0); transform: translateY(0); }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @keyframes tabs-in { from { transform: translateY(-9px); opacity: .5; } }
 @media (prefers-reduced-motion: reduce), (hover: none) {

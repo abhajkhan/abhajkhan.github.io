@@ -1,0 +1,16 @@
+---
+import manifest from '../generated/responsive-images.json';
+
+interface Props {
+  src: keyof typeof manifest;
+  alt: string;
+  sizes: string;
+  class?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+const { src, alt, sizes, class: className, loading, fetchpriority } = Astro.props;
+const image = manifest[src];
+const srcset = [...image.variants.map(v => `${v.src} ${v.width}w`), `${src} ${image.width}w`].join(', ');
+---
+<img class={className} src={src} srcset={srcset} sizes={sizes} width={image.width} height={image.height} alt={alt} loading={loading} fetchpriority={fetchpriority} decoding="async">

@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ResponsiveImage from '../components/ResponsiveImage.astro';
 ---
 <BaseLayout title="Kanakk — Case Study | Abhaj Khan" pageClass="page-work page-case" description="Kanakk: a personal finance PWA refined through daily use, modular engineering and transparent cloud synchronization.">
 <section class="case-hero wrap" aria-labelledby="case-title">
-  <a class="case-back text-link" href="/work.html#kanakk">← All work</a>
+  <a class="case-back text-link" href="/work.html#kanakk" data-astro-prefetch>← All work</a>
   <p class="kicker">Personal product · December 2026</p>
   <h1 id="case-title">Kanakk.</h1>
   <h2 class="case-subtitle">Built for everyday use.<br>Refined through everyday use.</h2>
@@ -16,8 +17,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </dl>
   <figure class="case-hero-figure">
     <div class="case-hero-shots">
-      <a href="/assets/kanakk/11-desktop-table.png" aria-label="View full-size desktop screenshot"><img src="/assets/kanakk/11-desktop-table.png" width="4320" height="3000" alt="Kanakk desktop transaction history, balance totals and filters" decoding="async"></a>
-      <a href="/assets/kanakk/01-mobile-table.png" aria-label="View full-size mobile screenshot"><img src="/assets/kanakk/01-mobile-table.png" width="1290" height="2796" alt="Kanakk mobile transaction history with bottom navigation" decoding="async"></a>
+      <a href="/assets/kanakk/11-desktop-table.png" aria-label="View full-size desktop screenshot"><ResponsiveImage src="/assets/kanakk/11-desktop-table.png" alt="Kanakk desktop transaction history, balance totals and filters" sizes="(max-width: 540px) calc(100vw - 4rem), (max-width: 760px) 65vw, (max-width: 1312px) 68vw, 54rem" fetchpriority="high" /></a>
+      <a href="/assets/kanakk/01-mobile-table.png" aria-label="View full-size mobile screenshot"><ResponsiveImage src="/assets/kanakk/01-mobile-table.png" alt="Kanakk mobile transaction history with bottom navigation" sizes="(max-width: 540px) min(100vw - 4rem, 15rem), (max-width: 760px) 25vw, (max-width: 1312px) 22vw, 18rem" /></a>
     </div>
     <figcaption>Kanakk on desktop and mobile. All screenshots use fictional demo data.</figcaption>
   </figure>
@@ -37,10 +38,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p>Three views support different questions: a searchable transaction history with date and tag filters, a visual breakdown of expenses, and a calendar that reveals the records and spending total for a particular day.</p>
     </div>
     <div class="case-feature-grid">
-      <figure class="case-feature case-feature-phone"><a href="/assets/kanakk/02-mobile-add.png" aria-label="View full-size record entry screenshot"><img src="/assets/kanakk/02-mobile-add.png" width="1290" height="2796" alt="Mobile form for adding an income or expense record" loading="lazy" decoding="async"></a><figcaption><strong>Record.</strong> Add income or expenses with dates, notes and optional tags.</figcaption></figure>
+      <figure class="case-feature case-feature-phone"><a href="/assets/kanakk/02-mobile-add.png" aria-label="View full-size record entry screenshot"><ResponsiveImage src="/assets/kanakk/02-mobile-add.png" alt="Mobile form for adding an income or expense record" loading="lazy" sizes="(max-width: 760px) min(100vw - 4rem, 20rem), (max-width: 1100px) 36vw, 24rem" /></a><figcaption><strong>Record.</strong> Add income or expenses with dates, notes and optional tags.</figcaption></figure>
       <div class="case-feature-stack">
-        <figure class="case-feature"><a href="/assets/kanakk/04-mobile-chart-detail.png" aria-label="View full-size spending chart"><img src="/assets/kanakk/04-mobile-chart-detail.png" width="1218" height="1005" alt="Spending breakdown by coloured tags in a bar chart" loading="lazy" decoding="async"></a><figcaption><strong>Understand.</strong> See where expenses are concentrated.</figcaption></figure>
-        <figure class="case-feature"><a href="/assets/kanakk/14-desktop-calendar-detail.png" aria-label="View full-size calendar detail"><img src="/assets/kanakk/14-desktop-calendar-detail.png" width="3264" height="2493" alt="Calendar with a selected date, daily expense total and two transactions" loading="lazy" decoding="async"></a><figcaption><strong>Review.</strong> Open a date to see spending and its underlying records.</figcaption></figure>
+        <figure class="case-feature"><a href="/assets/kanakk/04-mobile-chart-detail.png" aria-label="View full-size spending chart"><ResponsiveImage src="/assets/kanakk/04-mobile-chart-detail.png" alt="Spending breakdown by coloured tags in a bar chart" loading="lazy" sizes="(max-width: 760px) calc(100vw - 4rem), (max-width: 1100px) 48vw, 34rem" /></a><figcaption><strong>Understand.</strong> See where expenses are concentrated.</figcaption></figure>
+        <figure class="case-feature"><a href="/assets/kanakk/14-desktop-calendar-detail.png" aria-label="View full-size calendar detail"><ResponsiveImage src="/assets/kanakk/14-desktop-calendar-detail.png" alt="Calendar with a selected date, daily expense total and two transactions" loading="lazy" sizes="(max-width: 760px) calc(100vw - 4rem), (max-width: 1100px) 48vw, 34rem" /></a><figcaption><strong>Review.</strong> Open a date to see spending and its underlying records.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -68,14 +69,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p>Kanakk now distinguishes cached data, pending writes, offline or unconfirmed data and server-confirmed synchronization. The indicator uses Firestore snapshot metadata and write acknowledgement, rather than simply trusting the browser's network status.</p>
       <p>Local persistence is best-effort; some operations still require an online connection. The goal is honest feedback, not a promise that everything works offline.</p>
     </div>
-    <figure class="case-feature case-narrow-shot"><a href="/assets/kanakk/07-mobile-sync.png" aria-label="View full-size synchronization status screenshot"><img src="/assets/kanakk/07-mobile-sync.png" width="1290" height="2796" alt="Account panel explaining server-confirmed synchronization and acknowledged local writes" loading="lazy" decoding="async"></a><figcaption>Simulated sync state in the demo environment.</figcaption></figure>
+    <figure class="case-feature case-narrow-shot"><a href="/assets/kanakk/07-mobile-sync.png" aria-label="View full-size synchronization status screenshot"><ResponsiveImage src="/assets/kanakk/07-mobile-sync.png" alt="Account panel explaining server-confirmed synchronization and acknowledged local writes" loading="lazy" sizes="(max-width: 760px) min(100vw - 4rem, 20rem), 22rem" /></a><figcaption>Simulated sync state in the demo environment.</figcaption></figure>
   </section>
   <section class="case-section case-split">
     <div class="case-prose"><h2>Make records useful beyond the app.</h2>
       <p>Kanakk supports CSV import and three export formats: a visual PNG summary, a paginated PDF statement and raw CSV. Reports are generated in the browser without adding a dedicated export library.</p>
       <p>Canvas produces the visual summaries and image-based PDF pages. Statements reconcile opening and closing balances across a chosen date range, while CSV keeps the transaction data portable. Exports use the complete relevant dataset rather than just the currently visible rows.</p>
     </div>
-    <figure class="case-feature case-narrow-shot"><a href="/assets/kanakk/16-export-dialog-detail.png" aria-label="View full-size report export screenshot"><img src="/assets/kanakk/16-export-dialog-detail.png" width="1440" height="2094" alt="Report export dialog with format, date range, tags and transaction summary" loading="lazy" decoding="async"></a><figcaption>Report configuration and preview totals.</figcaption></figure>
+    <figure class="case-feature case-narrow-shot"><a href="/assets/kanakk/16-export-dialog-detail.png" aria-label="View full-size report export screenshot"><ResponsiveImage src="/assets/kanakk/16-export-dialog-detail.png" alt="Report export dialog with format, date range, tags and transaction summary" loading="lazy" sizes="(max-width: 760px) min(100vw - 4rem, 20rem), 22rem" /></a><figcaption>Report configuration and preview totals.</figcaption></figure>
   </section>
   <section class="case-section">
     <h2>From first release to daily use.</h2>
@@ -89,7 +90,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p>I own and maintain the project, define its direction and test its behaviour in everyday use, with AI-assisted development and review. Today Kanakk is publicly accessible and still open to improvement, with an automated Node test suite and a documented development history.</p>
       <p>My biggest takeaway: a small product becomes more valuable when the engineering decisions follow the real workflow, instead of simply expanding the feature list.</p>
     </div>
-    <div class="actions case-end"><a class="button" href="https://abhajkhan.me/kanakk_app/">Try Kanakk ↗</a><a class="text-link" href="https://github.com/abhajkhan/kanakk_app">GitHub ↗</a><a class="text-link" href="/work.html#kanakk">Back to work</a></div>
+    <div class="actions case-end"><a class="button" href="https://abhajkhan.me/kanakk_app/">Try Kanakk ↗</a><a class="text-link" href="https://github.com/abhajkhan/kanakk_app">GitHub ↗</a><a class="text-link" href="/work.html#kanakk" data-astro-prefetch>Back to work</a></div>
   </section>
 </article>
 </BaseLayout>

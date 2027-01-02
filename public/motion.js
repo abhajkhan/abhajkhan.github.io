@@ -18,9 +18,20 @@ if (opening && !reducedMotion.matches) {
   }
 }
 
-function lookToward(element, x, y, range, distance) {
-  if (!element) return;
-  const bounds = element.getBoundingClientRect();
+// Cross-document view transitions own the first paint. Avoid competing entrance
+// animations, while keeping first-visit and later scroll motion on direct loads.
+let enteringViaTransition = false;
+window.addEventListener('pagereveal', event => {
+  if (!event.viewTransition) return;
+  enteringViaTransition = true;
+  document.documentElement.classList.add('page-transitioned');
+  opening?.classList.remove('play');
+  const finish = () => { enteringViaTransition = false; };
+  event.viewTransition.finished.then(finish, finish);
+});
+
+function lookToward(element, bounds, x, y, range, distance) {
+  if (!element || !bounds) return;
   const dx = x - bounds.left - bounds.width / 2;
   const dy = y - bounds.top - bounds.height / 2;
   const scale = distance / Math.max(range, Math.hypot(dx, dy));
@@ -29,29 +40,41 @@ function lookToward(element, x, y, range, distance) {
 }
 
 let pendingFrame = 0;
+let pointerX = 0;
+let pointerY = 0;
 window.addEventListener('pointermove', event => {
-  if (!finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
-  cancelAnimationFrame(pendingFrame);
+  if (enteringViaTransition || !finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
+  pointerX = event.clientX;
+  pointerY = event.clientY;
+  if (pendingFrame) return;
   pendingFrame = requestAnimationFrame(() => {
-    const { clientX: x, clientY: y } = event;
+    pendingFrame = 0;
+    if (enteringViaTransition) return;
+    const x = pointerX, y = pointerY;
+    // Read all geometry before changing styles; coalesce rapid pointer updates.
+    const mascotBounds = mascot?.getBoundingClientRect();
+    const portraitBounds = portrait?.getBoundingClientRect();
     const direction = x > innerWidth - 65 ? -1 : 1;
     bee.style.setProperty('--x', `${x + 26 * direction}px`);
     bee.style.setProperty('--y', `${Math.max(5, y - 25)}px`);
     bee.style.setProperty('--direction', direction);
     bee.classList.add('flying');
-    lookToward(mascot, x, y, 75, 2);
-    lookToward(portrait, x, y, 260, 12);
+    lookToward(mascot, mascotBounds, x, y, 75, 2);
+    lookToward(portrait, portraitBounds, x, y, 260, 12);
   });
 }, { passive: true });
 
-document.documentElement.addEventListener('pointerleave', () => {
+function clearPointer() {
   cancelAnimationFrame(pendingFrame);
+  pendingFrame = 0;
   bee.classList.remove('flying');
   for (const element of [mascot, portrait]) {
     element?.style.removeProperty('--look-x');
     element?.style.removeProperty('--look-y');
   }
-});
+}
+document.documentElement.addEventListener('pointerleave', clearPointer);
+window.addEventListener('pageswap', clearPointer);
 
 water.hidden = false;
 water.addEventListener('click', () => {
@@ -74,7 +97,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      entry.target.classList.add('arrive');
+      if (!enteringViaTransition) entry.target.classList.add('arrive');
       reveal.unobserve(entry.target);
     }
   }, { threshold: .16 });

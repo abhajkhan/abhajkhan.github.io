@@ -7,4 +7,5 @@ export default defineConfig({
     format: 'file',
   },
   compressHTML: false,
+  prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
 });

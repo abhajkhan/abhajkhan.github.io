@@ -45,3 +45,21 @@ The static build retains `/`, `/work.html`, `/about.html`, `/contact.html`, `/ka
 - Short-height and reduced-motion rules preserve the existing compact layout and motion preferences.
 
 These are intentional responsive corrections; other visual changes should be treated as potential regressions. The original flower, bee, portrait and page-transition behavior is unchanged.
+
+## Performance and image previews
+
+The original portrait and Kanakk PNG screenshots stay in `public/`. Before
+`npm run dev` and `npm run build`, `scripts/prepare-images.mjs` creates smaller
+lossless WebP previews and a generated image manifest using Sharp. These outputs
+are ignored by Git; the build verifies preview URLs and retains original
+full-resolution downloads. The responsive image component selects the closest
+available candidate using the layout's sizes and the device pixel density;
+originals remain available at high resolutions. A preview is omitted if larger
+than its original. To refresh previews after replacing an original, rerun the
+dev/build command (or `node scripts/prepare-images.mjs`).
+
+Navigation uses a short native rise/fade transition with an anchored header
+instead of a full-viewport animated clip. The initial home flower and tab
+entrance, later project reveals, pointer interactions, and reduced-motion
+preference remain supported. Marked internal links use Astro hover/focus
+prefetch; the shared heading font is preloaded.
