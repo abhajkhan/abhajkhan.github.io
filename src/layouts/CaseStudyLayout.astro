@@ -20,15 +20,17 @@ interface Props {
   desktopShot: HeroShot;
   mobileShot: HeroShot;
   heroCaption: string;
+  /** 1200x630 share image; the site's default is used when omitted. */
+  socialImage?: { src: string; alt: string };
 }
-const { name, description, kicker, backHref, links, meta, desktopShot, mobileShot, heroCaption } = Astro.props;
+const { name, description, kicker, backHref, links, meta, desktopShot, mobileShot, heroCaption, socialImage } = Astro.props;
 
 // One definition feeds both the <head> preloads and the hero images, so the
 // browser reuses a single request. Sizes follow .case-hero-shots in style.css.
 const desktopHero = { src: desktopShot.src, sizes: '(max-width: 540px) calc(100vw - 4rem), (max-width: 760px) 65vw, (max-width: 1312px) 68vw, 54rem' };
 const mobileHero = { src: mobileShot.src, sizes: '(max-width: 540px) min(100vw - 4rem, 15rem), (max-width: 760px) 25vw, (max-width: 1312px) 22vw, 18rem' };
 ---
-<BaseLayout criticalImages={[desktopHero, mobileHero]} title={`${name} — Case Study | Abhaj Khan`} pageClass="page-work page-case" description={description}>
+<BaseLayout criticalImages={[desktopHero, mobileHero]} title={`${name} — Case Study | Abhaj Khan`} pageClass="page-work page-case" description={description} socialImage={socialImage} socialType="article">
 <section class="case-hero wrap" aria-labelledby="case-title">
   <a class="case-back text-link" href={backHref} data-astro-prefetch>← All work</a>
   <p class="kicker">{kicker}</p>

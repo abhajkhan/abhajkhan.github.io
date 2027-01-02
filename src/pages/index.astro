@@ -2,8 +2,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ResponsiveImage from '../components/ResponsiveImage.astro';
 const heroImage = { src: '/abhaj-closeup.jpg', sizes: '(max-width: 370px) min(49vw, 18svh), (max-width: 760px) min(52vw, 23svh), min(40vw, 41svh, 390px)' } as const;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Abhaj Khan',
+  url: new URL('/', Astro.site).href,
+  image: new URL('/abhaj-closeup.jpg', Astro.site).href,
+  jobTitle: 'Independent software developer',
+  address: { '@type': 'PostalAddress', addressRegion: 'Kerala', addressCountry: 'IN' },
+  sameAs: ['https://github.com/abhajkhan'],
+};
 ---
 <BaseLayout criticalImages={[heroImage]} title="Abhaj Khan | Independent software developer" pageClass="page-home" showOpening>
+<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
 <section class="landing wrap" aria-labelledby="hero-title">
   <div class="landing-copy">
     <p class="kicker">Hello, I’m Abhaj!</p>

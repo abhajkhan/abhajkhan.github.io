@@ -1,6 +1,6 @@
 # Portfolio refactor — continuation handover
 
-**Status:** Phases 1–4 complete and the performance/click/animation follow-up is accepted by the owner (2 January 2027). Phase 5 is implemented (`42ca593`) and accepted by the owner (2 January 2027). Next: Phase 5b.
+**Status:** Phases 1–4 complete and the performance/click/animation follow-up is accepted by the owner (2 January 2027). Phase 5 is implemented (`42ca593`) and accepted by the owner (2 January 2027). Phase 5b is implemented and awaiting owner review. Do not start Phase 6 until it is approved.
 
 ## Protected baseline
 
@@ -25,7 +25,7 @@ Astro static multi-page site (Astro 7.5.8, Node.js 24, npm, vanilla CSS/JS, Shar
 - `public/style.css`: organized shared design tokens, typography, layout, case studies, responsive styles and motion. Preserve Fraunces, palette, illustration style, and existing visual design.
 - `public/motion.js`: vanilla interactions, flower watering, mascot/portrait pointer tracking, bee, project arrival animations, image readiness and navigation lifecycle.
 - `scripts/prepare-images.mjs`: generates responsive lossless WebP previews and manifest in `public/assets/responsive/` and `src/generated/` (both ignored); runs automatically before dev and build. Original JPG/PNG images are preserved, including full-resolution screenshot links.
-- `scripts/verify-build.mjs`: verifies six routes, assets, original links/fragments, shared hooks, navigation state, responsive images and exact critical-image preloads.
+- `scripts/verify-build.mjs`: verifies every route, metadata, sitemap, assets, original links/fragments, shared hooks, navigation state, responsive images and exact critical-image preloads.
 - `dist/` is generated and ignored. Do not edit it directly.
 
 ### Stable behavior that must not regress
@@ -50,7 +50,7 @@ Astro static multi-page site (Astro 7.5.8, Node.js 24, npm, vanilla CSS/JS, Shar
 5. **Reusable case studies (accepted):** `CaseStudyLayout.astro` and seven components in `src/components/case-study/`; Kanakk is the first implementation and the README explains how to add another.
    - Generated output versus the checkpoint: the other pages are byte-identical; `kanakk.html` has the same elements, attributes and text and differs only in whitespace between block elements. No CSS or `motion.js` changes.
    - Kanakk matched the checkpoint in geometry, selected image sources and pixels at 15 widths from 320 to 1920px. Flower entrance, 580 ms reveal, critical-image requests, stalled-image fallback, reduced motion, watering and full-size links behaved the same.
-   - External toolkit: it reports 5 failures on both the checkpoint and Phase 5 ("Expected first-visit opening animation was not available" on Home), so it yields 91 rather than 96 images. It also has small run-to-run pixel noise; capture the checkpoint twice to identify it. Resolve or account for both in Phase 6.
+   - External toolkit: it reports 5 failures on both the checkpoint and Phase 5 ("Expected first-visit opening animation was not available" on Home), so it yields 91 rather than 96 images. It also has small run-to-run pixel noise; capture the checkpoint twice to identify it. The failures were fixed in Phase 5b.
 
 ## Remaining phases (continue in order, stop for owner review at each phase)
 
@@ -60,32 +60,38 @@ Astro static multi-page site (Astro 7.5.8, Node.js 24, npm, vanilla CSS/JS, Shar
 - Make future Elxie/Karakkambi case studies easier to add; do not build or redesign them as part of Phase 5 unless specifically requested.
 - Commit only to `refactor/astro-migration`, build, verify, compare generated output and run browser regression checks. Ask the owner to review before Phase 6.
 
-**Phase 5b — Pre-launch improvements (next; proposed from the 2 January 2027 audit):**
+**Phase 5b — Pre-launch improvements (implemented; awaiting owner review):**
 
 No visible redesign. Done before Phase 6 so the full regression pass runs once. Items marked *owner* need a decision or asset first.
 
 Sharing and search:
-- [ ] Add canonical URLs, Open Graph and Twitter card metadata in `BaseLayout`. No page has them, except the canonical on the `projects.html` redirect.
-- [ ] Social preview image, 1200x630, for the site and for Kanakk. *Owner: approve the artwork.*
-- [ ] Favicon and touch icon; none exists and `/favicon.ico` returns 404. *Owner: mascot or initials.*
-- [ ] Unique descriptions for Work, About and Contact, which currently share the Home description. *Owner: approve wording.*
-- [ ] `sitemap.xml` and `robots.txt`, excluding the legacy redirect.
-- [ ] Person structured data on Home, using only facts already on the site.
-- [ ] A 404 page in the site's style with links home and to Work.
+- [x] Add canonical URLs, Open Graph and Twitter card metadata in `BaseLayout`. No page has them, except the canonical on the `projects.html` redirect.
+- [x] Social preview image, 1200x630, for the site and for Kanakk. *Owner: approve the artwork.*
+- [x] Favicon and touch icon; none exists and `/favicon.ico` returns 404. *Owner: mascot or initials.*
+- [x] Unique descriptions for Work, About and Contact, which currently share the Home description. *Owner: approve wording.*
+- [x] `sitemap.xml` and `robots.txt`, excluding the legacy redirect.
+- [x] Person structured data on Home, using only facts already on the site.
+- [x] A 404 page in the site's style with links home and to Work.
 
 Accessibility (automated axe audit: one confirmed violation, on Work):
-- [ ] Fix the Work heading order: project cards go from `h1` to `h3`. Change the level, keep the appearance.
-- [ ] Give the case-study architecture diagram a role that permits its `aria-label`.
-- [ ] Enlarge small tap areas without moving the layout: project links inside Work details (19px high), the footer GitHub link (22px), the mobile wordmark (23px) and the Kanakk source link (16px).
-- [ ] Manually check the contrast axe could not determine on Work and Kanakk.
+- [x] Fix the Work heading order: project cards go from `h1` to `h3`. Change the level, keep the appearance.
+- [x] Give the case-study architecture diagram a role that permits its `aria-label`.
+- [x] Enlarge small tap areas without moving the layout: project links inside Work details (19px high), the footer GitHub link (22px), the mobile wordmark (23px) and the Kanakk source link (16px).
+- [x] Manually check the contrast axe could not determine on Work and Kanakk.
 
 Performance:
-- [ ] Serve Fraunces as WOFF2, retaining all four axes. It is the largest asset every page loads: 246 KB now, 195 KB as lossless WOFF2, or about 125 KB limited to Latin characters and the symbols in use. Update the preload and compare headings pixel by pixel.
+- [x] Serve Fraunces as WOFF2, retaining all four axes. It is the largest asset every page loads: 246 KB now, 195 KB as lossless WOFF2, or about 125 KB limited to Latin characters and the symbols in use. Update the preload and compare headings pixel by pixel.
 
 Tooling:
-- [ ] Add `astro check` to the validation workflow; `astro build` does not check component props. Phase 5 passed it with zero errors in a scratch copy.
-- [ ] Update the external QA toolkit's Home opening check, which fails on the checkpoint too, and let it tolerate known animation noise. Keep `captures/before` unchanged.
+- [x] Add `astro check` to the validation workflow; `astro build` does not check component props. Phase 5 passed it with zero errors in a scratch copy.
+- [x] Update the external QA toolkit's Home opening check, which fails on the checkpoint too, and let it tolerate known animation noise. Keep `captures/before` unchanged.
 - [ ] Track the 5 `npm audit` findings (2 high, 3 moderate), all through Astro's `svgo` dependency. They affect the build tool, not the published static files. 7.5.8 is the latest Astro release, so wait for an upstream fix; do not run `npm audit fix --force`, which downgrades Astro to 5.15.9.
+
+Results, compared with the accepted Phase 5 build:
+- Font: 246 KB to 125 KB, using the Latin subset. The complete original is in `design/fonts/`.
+- The axe audit reports no violations on any page, including the new 404, at 390 and 1280px. The remaining contrast items were decorative symbols or dark text on a light background.
+- Owner to confirm: share images, mascot favicon, the 404 wording, and the Work, About and Contact descriptions.
+- QA toolkit: 96 captures with no failures on both builds. It now waits for the flower entrance to finish and accepts `--viewport <id>` so viewports can run in parallel. The previous script is kept beside it as `capture.original.mjs`.
 
 **Phase 6 — Regression and final QA:**
 - Also test Firefox, Safari/WebKit and a physical phone; checks so far used Chromium only. Cross-document transitions are progressive, so confirm the fallback navigation is clean.
@@ -130,4 +136,4 @@ Do not overwrite `captures/before`. To inspect the stable code separately, use a
 
 ## Next-chat instruction
 
-Read this handover and current branch HEAD, verify the checkpoint and clean worktree, then carry out Phase 5b only, asking the owner about the items marked *owner*. Keep the approved design and performance behavior. Do not merge or deploy. Report changes, tests, remaining limitations, and local review steps before continuing.
+Read this handover and current branch HEAD, verify the checkpoint and clean worktree, confirm the owner has approved Phase 5b, then carry out Phase 6 only. Keep the approved design and performance behavior. Do not merge or deploy. Report changes, tests, remaining limitations, and local review steps before continuing.

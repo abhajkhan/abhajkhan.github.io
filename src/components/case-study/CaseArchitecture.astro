@@ -14,7 +14,7 @@ interface Props {
 }
 const { layers } = Astro.props;
 ---
-<div class="case-architecture" aria-label="Application architecture">
+<div class="case-architecture" role="group" aria-label="Application architecture">
   {layers.map(({ nodes, arrow }) => {
     const boxes = nodes.map(({ title, detail }) => <div class="case-arch-node"><strong>{title}</strong><span>{detail}</span></div>);
     return (

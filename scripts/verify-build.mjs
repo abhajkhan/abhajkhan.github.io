@@ -1,13 +1,17 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, relative, sep } from 'node:path';
 import assert from 'node:assert/strict';
+import sharp from 'sharp';
 
 const root = resolve('dist');
 // Pages built with CaseStudyLayout. Add new case studies here.
 const caseStudies = ['kanakk.html'];
-const pages = ['index.html', 'work.html', 'about.html', 'contact.html', 'projects.html', ...caseStudies];
+const pages = ['index.html', 'work.html', 'about.html', 'contact.html', '404.html', 'projects.html', ...caseStudies];
 const publicRoot = resolve('public');
-const criticalCounts = { 'index.html': 1, 'work.html': 1, 'about.html': 1, 'contact.html': 0, 'projects.html': 0, ...Object.fromEntries(caseStudies.map(name => [name, 2])) };
+const criticalCounts = { 'index.html': 1, 'work.html': 1, 'about.html': 1, 'contact.html': 0, '404.html': 0, 'projects.html': 0, ...Object.fromEntries(caseStudies.map(name => [name, 2])) };
+const site = 'https://abhajkhan.me';
+const descriptions = new Set();
+const attribute = (html, pattern) => html.match(pattern)?.[1];
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   return (await Promise.all(entries.map(e => {
@@ -24,6 +28,26 @@ for (const name of pages) {
     assert.match(html, /<meta[^>]*name="viewport"/, name + ': viewport metadata');
     assert.match(html, /<header\b[^>]*class="site-head wrap"/, name + ': shared header');
     assert.match(html, /<footer\b[^>]*class="footer"/, name + ': footer');
+    // Search and sharing metadata. The 404 page is deliberately not indexed.
+    const canonical = attribute(html, /<link rel="canonical" href="([^"]+)"/);
+    if (name === '404.html') {
+      assert.equal(canonical, undefined, name + ': no canonical URL');
+      assert.match(html, /<meta name="robots" content="noindex"/, name + ': not indexed');
+    } else {
+      assert.equal(canonical, site + (name === 'index.html' ? '/' : '/' + name), name + ': canonical URL');
+      assert.equal(attribute(html, /property="og:url" content="([^"]+)"/), canonical, name + ': shared URL');
+      assert.doesNotMatch(html, /content="noindex"/, name + ': indexable');
+    }
+    const description = attribute(html, /<meta name="description" content="([^"]+)"/);
+    assert.ok(description && !descriptions.has(description), name + ': unique description');
+    descriptions.add(description);
+    const preview = attribute(html, /property="og:image" content="([^"]+)"/);
+    assert.ok(preview?.startsWith(site + '/'), name + ': absolute share image URL');
+    const { width, height } = await sharp(resolve(root, '.' + new URL(preview).pathname)).metadata();
+    assert.deepEqual([width, height], [1200, 630], name + ': share image size');
+    // Headings must not skip a level.
+    const levels = [...html.matchAll(/<h([1-6])\b/g)].map(m => Number(m[1]));
+    levels.forEach((level, i) => assert.ok(level <= (levels[i - 1] ?? 0) + 1, name + ': heading level skipped before h' + level));
     // These are the shared layout hooks used by CSS and motion.js.
     const sharedHooks = [
       [/<header\b[^>]*class="site-head wrap"/g, 'header'],
@@ -118,5 +142,8 @@ for (const file of await walk(publicRoot)) {
   const name = relative(publicRoot, file);
   assert.deepEqual(await readFile(resolve(root, name)), await readFile(file), name + ': asset changed during build');
 }
+const sitemap = [...(await readFile(resolve(root, 'sitemap.xml'), 'utf8')).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).sort();
+const indexed = pages.filter(name => !['404.html', 'projects.html'].includes(name)).map(name => site + (name === 'index.html' ? '/' : '/' + name)).sort();
+assert.deepEqual(sitemap, indexed, 'Sitemap lists every indexable page');
 assert.equal((await readFile(resolve(root, 'CNAME'), 'utf8')).trim(), 'abhajkhan.me');
-console.log('Verified ' + pages.length + ' HTML routes, case-study structure, root-relative links and fragments, original assets, responsive image candidates, shared layout hooks, navigation, animation script, and custom domain.');
+console.log('Verified ' + pages.length + ' HTML routes, search and sharing metadata, sitemap, case-study structure, root-relative links and fragments, original assets, responsive image candidates, shared layout hooks, navigation, animation script, and custom domain.');

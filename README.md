@@ -16,6 +16,7 @@ Production-equivalent output:
 ```sh
 npm run build
 npm run verify:build
+npm run check
 npm run preview
 ```
 
@@ -59,7 +60,8 @@ page; the layout and components own the markup, class hooks and image sizes.
    subtitle and lead as slots. It preloads the hero images automatically.
 3. Compose the body from the components below. Ordinary prose goes in
    `<div class="case-prose">`; a split section supplies that wrapper itself.
-4. Add the page to `caseStudies` in `scripts/verify-build.mjs`, and link to it
+4. Optionally pass a 1200x630 `socialImage`; the site's default is used otherwise.
+5. Add the page to `caseStudies` in `scripts/verify-build.mjs`, and link to it
    from the Work page.
 
 | Component | Purpose |
@@ -71,6 +73,26 @@ page; the layout and components own the markup, class hooks and image sizes.
 | `CaseDecisions` | Engineering decisions |
 | `CaseTimeline` | Dated milestones |
 | `CaseActions` | Primary button followed by text links |
+
+## Metadata, icons and font
+
+`BaseLayout` writes the canonical URL, sharing metadata and icons. Give each
+page its own `description`; the build check rejects duplicates. The sitemap
+lists every page in `src/pages/` except the 404.
+
+`design/` holds sources that are not published: the social card templates and
+the complete Fraunces font. After changing a card or `public/favicon.svg`, run
+`node design/social/render.mjs <folder with Playwright installed>`.
+
+The site serves `fraunces-latin.woff2`, which keeps all four variable axes but
+only Latin-1 characters, common punctuation, arrows, and the rupee and euro
+signs. Headings needing other characters require a new subset, made with fonttools:
+
+```sh
+pyftsubset design/fonts/fraunces.woff --flavor=woff2 --layout-features='*' \
+  --unicodes="U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+20B9,U+2122,U+2190-2199" \
+  --output-file=public/fonts/fraunces-latin.woff2
+```
 
 ## Performance and image previews
 

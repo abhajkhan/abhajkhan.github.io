@@ -3,7 +3,7 @@
 /* Design tokens and page themes */
 @font-face {
   font-family: Fraunces;
-  src: url("/fonts/fraunces.woff") format("woff");
+  src: url("/fonts/fraunces-latin.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
@@ -119,6 +119,11 @@ nav a:focus-visible { transform: translateY(-4px) rotate(calc(var(--tilt) * -1))
 }
 nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1.5px; }
 
+/* Larger tap areas. Padding on inline links does not affect layout; the
+   wordmark and footer link cancel it with an equal negative margin. */
+details a,.case-source a { padding-block: .5rem; }
+.wordmark,.footer-inner > a { padding-block: .5rem; margin-block: -.5rem; }
+
 /* Actions */
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.5rem; }
 .button,.text-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
@@ -182,7 +187,8 @@ nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickne
 .projects,.building-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; }
 .project,.building-grid article { border: 1px solid var(--line); border-radius: 1.2rem; background: var(--surface); overflow: clip; }
 .project-info,.building-grid article { padding: clamp(1.1rem, 3vw, 2rem); }
-.project-info h3,.building-grid h3 { margin: .35rem 0 .65rem; }
+.project-info h2 { font-size: clamp(1.6rem, 3vw, 2.6rem); }
+.project-info h2,.building-grid h3 { margin: .35rem 0 .65rem; }
 .project-info p:not(.project-type),.building-grid p:not(.project-type),.steps p { color: var(--muted); }
 .building { padding-top: 0; }
 .building-grid p + p:not(.project-type) { margin-top: .5rem; }
