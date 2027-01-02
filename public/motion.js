@@ -7,29 +7,44 @@ const bee = document.querySelector('.bee');
 const flowers = [...document.querySelectorAll('.sprig')];
 const water = document.querySelector('.water');
 
-if (opening && !reducedMotion.matches) {
-  try {
-    if (!sessionStorage.getItem('portfolio-visited')) {
-      sessionStorage.setItem('portfolio-visited', 'yes');
-      opening.classList.add('play');
-    }
-  } catch {
-    // The page also works when storage is disabled.
-  }
-}
-
-// Cross-document view transitions own the first paint. Avoid competing entrance
-// animations, while keeping first-visit and later scroll motion on direct loads.
-let enteringViaTransition = false;
+const root = document.documentElement;
+const criticalImages = [...document.querySelectorAll('img[data-critical-image]')];
 let leavingPage = false;
-window.addEventListener('pagereveal', event => {
-  if (!event.viewTransition) return;
-  enteringViaTransition = true;
-  document.documentElement.classList.add('page-transitioned');
-  opening?.classList.remove('play');
-  const finish = () => { enteringViaTransition = false; };
-  event.viewTransition.finished.then(finish, finish);
+const enteringViaTransition = () => root.classList.contains('transition-in-progress');
+
+// Preloaded responsive images decode before either the flower or the rounded
+// page reveal uncovers the content. Broken/slow downloads cannot trap the UI.
+let imageTimeout;
+const criticalReady = Promise.race([
+  Promise.allSettled(criticalImages.map(image => image.decode())),
+  new Promise(resolve => { imageTimeout = setTimeout(resolve, 2000); }),
+]).then(() => {
+  clearTimeout(imageTimeout);
+  root.classList.remove('awaiting-critical-images');
 });
+
+if (opening && root.classList.contains('entry-loading')) {
+  const entrance = reducedMotion.matches ? Promise.resolve() : new Promise(resolve => setTimeout(resolve, 420));
+  Promise.all([criticalReady, entrance]).then(() => {
+    if (!root.classList.contains('entry-loading') || enteringViaTransition() || leavingPage) return;
+    const finish = () => {
+      root.classList.remove('entry-loading');
+      opening.classList.remove('is-leaving');
+      opening.removeEventListener('animationend', onEnd);
+    };
+    function onEnd(event) {
+      if (event.target === opening) finish();
+    }
+    if (reducedMotion.matches) {
+      finish();
+      return;
+    }
+    opening.classList.add('is-leaving');
+    opening.addEventListener('animationend', onEnd);
+    // Also release if animation is cancelled by a preference change.
+    setTimeout(finish, 450);
+  });
+}
 
 function lookToward(element, bounds, x, y, range, distance) {
   if (!element || !bounds) return;
@@ -44,13 +59,13 @@ let pendingFrame = 0;
 let pointerX = 0;
 let pointerY = 0;
 window.addEventListener('pointermove', event => {
-  if (leavingPage || enteringViaTransition || !finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
+  if (leavingPage || enteringViaTransition() || !finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
   pointerX = event.clientX;
   pointerY = event.clientY;
   if (pendingFrame) return;
   pendingFrame = requestAnimationFrame(() => {
     pendingFrame = 0;
-    if (leavingPage || enteringViaTransition) return;
+    if (leavingPage || enteringViaTransition()) return;
     const x = pointerX, y = pointerY;
     // Read all geometry before changing styles; coalesce rapid pointer updates.
     const mascotBounds = mascot?.getBoundingClientRect();
@@ -88,7 +103,10 @@ window.addEventListener('pagehide', () => {
 });
 window.addEventListener('pageshow', event => {
   leavingPage = false;
-  if (event.persisted) clearPointer();
+  if (event.persisted) {
+    root.classList.remove('entry-loading', 'awaiting-critical-images');
+    clearPointer();
+  }
 });
 
 water.hidden = false;
@@ -112,7 +130,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      if (!enteringViaTransition) entry.target.classList.add('arrive');
+      if (!enteringViaTransition()) entry.target.classList.add('arrive');
       reveal.unobserve(entry.target);
     }
   }, { threshold: .16 });

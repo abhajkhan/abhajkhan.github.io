@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ResponsiveImage from '../components/ResponsiveImage.astro';
+const heroImage = { src: '/abhaj-closeup.jpg', sizes: '(max-width: 370px) min(49vw, 18svh), (max-width: 760px) min(52vw, 23svh), min(40vw, 41svh, 390px)' } as const;
 ---
-<BaseLayout title="Abhaj Khan | Independent software developer" pageClass="page-home" showOpening>
+<BaseLayout criticalImages={[heroImage]} title="Abhaj Khan | Independent software developer" pageClass="page-home" showOpening>
 <section class="landing wrap" aria-labelledby="hero-title">
   <div class="landing-copy">
     <p class="kicker">Hello, I’m Abhaj!</p>
@@ -12,7 +13,7 @@ import ResponsiveImage from '../components/ResponsiveImage.astro';
   </div>
   <figure class="garden">
     <div class="portrait-shadow" aria-hidden="true"></div>
-    <ResponsiveImage class="portrait" src="/abhaj-closeup.jpg" alt="Cartoon portrait of Abhaj wearing glasses and a pink patterned shirt" fetchpriority="high" sizes="(max-width: 370px) min(49vw, 18svh), (max-width: 760px) min(52vw, 23svh), min(40vw, 41svh, 390px)" />
+    <ResponsiveImage {...heroImage} critical class="portrait" alt="Cartoon portrait of Abhaj wearing glasses and a pink patterned shirt" />
   </figure>
 </section>
 </BaseLayout>

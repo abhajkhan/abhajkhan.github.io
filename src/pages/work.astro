@@ -1,14 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ResponsiveImage from '../components/ResponsiveImage.astro';
+const heroImage = { src: '/assets/kanakk/11-desktop-table.png', sizes: '(max-width: 760px) calc(100vw - 3.5rem), (max-width: 900px) calc(100vw - 9rem), (max-width: 1312px) 45vw, 38rem' } as const;
 ---
-<BaseLayout title="Work | Abhaj Khan" pageClass="page-work" activePage="work">
+<BaseLayout criticalImages={[heroImage]} title="Work | Abhaj Khan" pageClass="page-work" activePage="work">
 <section class="work-band" id="work" aria-labelledby="work-title">
     <div class="wrap">
       <div class="section-head"><div><p class="kicker">Selected work</p><h1 id="work-title">What I’ve built.</h1></div><p>A personal finance workspace, a robot you can drive from your phone, a lab kiosk that replaces a paper register, and other ways software can help.</p></div>
       <div class="projects showcase">
         <article class="project kanakk-project" id="kanakk">
-          <figure class="kanakk-preview"><a href="/kanakk.html" data-astro-prefetch aria-label="Read the Kanakk case study"><ResponsiveImage src="/assets/kanakk/11-desktop-table.png" alt="Kanakk desktop interface showing transaction history, totals and filters" sizes="(max-width: 760px) calc(100vw - 3.5rem), (max-width: 900px) calc(100vw - 9rem), (max-width: 1312px) 45vw, 38rem" fetchpriority="high" /></a><figcaption>Demo data shown.</figcaption></figure>
+          <figure class="kanakk-preview"><a href="/kanakk.html" data-astro-prefetch aria-label="Read the Kanakk case study"><ResponsiveImage {...heroImage} critical alt="Kanakk desktop interface showing transaction history, totals and filters" /></a><figcaption>Demo data shown.</figcaption></figure>
           <div class="project-info"><p class="project-type">Personal product · Progressive Web App</p><h3>Kanakk</h3><p><strong>Built for everyday use. Refined through everyday use.</strong></p><p>A personal finance workspace that grew through firsthand use: separate financial sheets, visual spending insights, offline-aware cloud synchronization and shareable reports. A case study in product thinking and practical software engineering.</p><p class="kanakk-stack">JavaScript · Firebase · Firestore · PWA</p><div class="actions"><a class="button" href="/kanakk.html" data-astro-prefetch>Read case study</a><a class="text-link" href="https://abhajkhan.me/kanakk_app/">Live app ↗</a></div></div>
         </article>
 

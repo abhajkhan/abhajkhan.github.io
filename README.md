@@ -44,7 +44,7 @@ The static build retains `/`, `/work.html`, `/about.html`, `/contact.html`, `/ka
 - Up to 370px: the shared header stacks the wordmark over centered navigation, retaining all three links and 44px minimum link height.
 - Short-height and reduced-motion rules preserve the existing compact layout and motion preferences.
 
-These are intentional responsive corrections; other visual changes should be treated as potential regressions. The original flower, bee, portrait and page-transition behavior is unchanged.
+These are intentional responsive corrections; other visual changes should be treated as potential regressions. The flower, bee, portrait and original rounded page-transition effect remain part of the design.
 
 ## Performance and image previews
 
@@ -58,10 +58,20 @@ originals remain available at high resolutions. A preview is omitted if larger
 than its original. To refresh previews after replacing an original, rerun the
 dev/build command (or `node scripts/prepare-images.mjs`).
 
-Navigation uses one short native opacity-only dissolve, retaining the outgoing
-page beneath the new page until the fade finishes. No separate header snapshot
-or moving page edges. Pointer/touch activation suppresses native tap highlight
-and touch-emulated hover motion while preserving keyboard-visible focus. The initial home flower and tab
-entrance, later project reveals, pointer interactions, and reduced-motion
-preference remain supported. Marked internal links use Astro hover/focus
-prefetch; the shared heading font is preloaded.
+Navigation retains the original rounded 580 ms page-hop reveal. A stationary,
+opaque outgoing snapshot avoids exposed page edges and duplicated header
+snapshots. Pointer/touch activation suppresses native tap highlights and
+touch-emulated hover motion while preserving keyboard-visible focus.
+
+Critical portrait and project-preview images are preloaded with the same
+responsive candidates and sizes used by their eager, high-priority image tags.
+On a cold entry or refresh of an image-bearing page, the original sprouting
+flower covers the page until the critical images decode, then fades out.
+On supported internal navigation, the rounded reveal waits at its fully
+clipped first frame until the images are ready instead of replaying the flower.
+A two-second image wait and independent 3.2-second failsafe avoid trapping
+visitors on a loading screen if a request fails or stalls. Below-the-fold
+case-study images remain lazy-loaded, and reduced-motion preferences are
+respected. The footer flowers, pointer interactions, and tab/project entrance
+motion remain supported. Marked internal links use Astro hover/focus prefetch;
+the shared heading font is preloaded.

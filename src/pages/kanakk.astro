@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ResponsiveImage from '../components/ResponsiveImage.astro';
+const desktopHero = { src: '/assets/kanakk/11-desktop-table.png', sizes: '(max-width: 540px) calc(100vw - 4rem), (max-width: 760px) 65vw, (max-width: 1312px) 68vw, 54rem' } as const;
+const mobileHero = { src: '/assets/kanakk/01-mobile-table.png', sizes: '(max-width: 540px) min(100vw - 4rem, 15rem), (max-width: 760px) 25vw, (max-width: 1312px) 22vw, 18rem' } as const;
 ---
-<BaseLayout title="Kanakk — Case Study | Abhaj Khan" pageClass="page-work page-case" description="Kanakk: a personal finance PWA refined through daily use, modular engineering and transparent cloud synchronization.">
+<BaseLayout criticalImages={[desktopHero, mobileHero]} title="Kanakk — Case Study | Abhaj Khan" pageClass="page-work page-case" description="Kanakk: a personal finance PWA refined through daily use, modular engineering and transparent cloud synchronization.">
 <section class="case-hero wrap" aria-labelledby="case-title">
   <a class="case-back text-link" href="/work.html#kanakk" data-astro-prefetch>← All work</a>
   <p class="kicker">Personal product · December 2026</p>
@@ -17,8 +19,8 @@ import ResponsiveImage from '../components/ResponsiveImage.astro';
   </dl>
   <figure class="case-hero-figure">
     <div class="case-hero-shots">
-      <a href="/assets/kanakk/11-desktop-table.png" aria-label="View full-size desktop screenshot"><ResponsiveImage src="/assets/kanakk/11-desktop-table.png" alt="Kanakk desktop transaction history, balance totals and filters" sizes="(max-width: 540px) calc(100vw - 4rem), (max-width: 760px) 65vw, (max-width: 1312px) 68vw, 54rem" fetchpriority="high" /></a>
-      <a href="/assets/kanakk/01-mobile-table.png" aria-label="View full-size mobile screenshot"><ResponsiveImage src="/assets/kanakk/01-mobile-table.png" alt="Kanakk mobile transaction history with bottom navigation" sizes="(max-width: 540px) min(100vw - 4rem, 15rem), (max-width: 760px) 25vw, (max-width: 1312px) 22vw, 18rem" /></a>
+      <a href="/assets/kanakk/11-desktop-table.png" aria-label="View full-size desktop screenshot"><ResponsiveImage {...desktopHero} critical alt="Kanakk desktop transaction history, balance totals and filters" /></a>
+      <a href="/assets/kanakk/01-mobile-table.png" aria-label="View full-size mobile screenshot"><ResponsiveImage {...mobileHero} critical alt="Kanakk mobile transaction history with bottom navigation" /></a>
     </div>
     <figcaption>Kanakk on desktop and mobile. All screenshots use fictional demo data.</figcaption>
   </figure>

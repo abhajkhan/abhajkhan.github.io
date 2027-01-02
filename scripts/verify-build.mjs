@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 const root = resolve('dist');
 const pages = ['index.html', 'work.html', 'about.html', 'contact.html', 'kanakk.html', 'projects.html'];
 const publicRoot = resolve('public');
+const criticalCounts = { 'index.html': 1, 'work.html': 1, 'about.html': 1, 'kanakk.html': 2, 'contact.html': 0, 'projects.html': 0 };
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   return (await Promise.all(entries.map(e => {
@@ -36,7 +37,7 @@ for (const name of pages) {
       assert.equal([...html.matchAll(pattern)].length, 1, name + ': exactly one ' + label);
     }
     assert.equal([...html.matchAll(/class="sprig"/g)].length, 16, name + ': original flower pattern');
-    assert.equal([...html.matchAll(/class="opening"/g)].length, name === 'index.html' ? 1 : 0, name + ': home-only opening');
+    assert.equal([...html.matchAll(/class="opening"/g)].length, criticalCounts[name] ? 1 : 0, name + ': cold-entry flower overlay');
     const nav = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0];
     assert.ok(nav, name + ': navigation');
     const active = ['work.html', 'about.html', 'contact.html'].includes(name);
@@ -44,6 +45,20 @@ for (const name of pages) {
     if (active) assert.ok(nav.includes('href="/' + name + '" aria-current="page"'), name + ': correct active link');
     assert.match(html, /href="\/style\.css"/, name + ': stylesheet link');
     assert.match(html, /<script\b(?=[^>]*src="\/motion\.js")(?=[^>]*\bdefer\b)[^>]*>/, name + ': deferred animation script');
+  }
+  // Critical images must be preloaded with exactly the same responsive
+  // candidates and sizes so the browser can reuse one request.
+  const critical = [...html.matchAll(/<img\b[^>]*\bdata-critical-image\b[^>]*>/g)].map(m => m[0]);
+  const preloads = [...html.matchAll(/<link\b[^>]*\bas="image"[^>]*>/g)].map(m => m[0]);
+  assert.equal(critical.length, criticalCounts[name], name + ': critical image count');
+  assert.equal(preloads.length, critical.length, name + ': responsive image preload count');
+  for (const tag of critical) {
+    const srcset = tag.match(/\bsrcset="([^"]+)"/)?.[1];
+    const sizes = tag.match(/\bsizes="([^"]+)"/)?.[1];
+    assert.match(tag, /\bloading="eager"/, name + ': critical image eager loading');
+    assert.match(tag, /\bdecoding="sync"/, name + ': critical image sync decoding');
+    assert.match(tag, /\bfetchpriority="high"/, name + ': critical image priority');
+    assert.ok(preloads.some(p => p.includes('imagesrcset="' + srcset + '"') && p.includes('imagesizes="' + sizes + '"') && p.includes('fetchpriority="high"')), name + ': matching high-priority preload');
   }
   // Confirm responsive candidates are present in the static output. Original
   // src and full-resolution links are checked below just like other assets.

@@ -370,26 +370,31 @@ details p { padding-top: .6rem; }
 
 /* Motion and accessibility */
 .opening { position: fixed; inset: 0; z-index: 8; display: none; place-items: center; background: var(--paper); pointer-events: none; }
-.opening.play { display: grid; animation: opening .8s ease both; }
-.opening .bloom { width: 5rem; animation: sprout .68s cubic-bezier(.2,.7,.3,1) both; }
-@keyframes opening { 0%,52% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+/* The flower is visible from the first paint on a cold entry/reload.
+   Its exit starts only once critical image decoding completes or times out. */
+:root.entry-loading .opening { display: grid; pointer-events: auto; }
+:root.entry-loading .opening.is-leaving { animation: opening-out .38s ease both; pointer-events: none; }
+.opening .bloom { width: 5rem; }
+:root.entry-loading .opening .bloom { animation: sprout .68s cubic-bezier(.2,.7,.3,1) both; }
+@keyframes opening-out { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
 @keyframes sprout { from { transform: rotate(-55deg) scale(.18); } to { transform: rotate(20deg) scale(1); } }
 @keyframes flutter { to { transform: scaleY(.5) translateY(3px); } }
 @keyframes sway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  /* One stationary, fully opaque outgoing snapshot under the incoming fade.
-     No separate header snapshot, additive blending or moving page edges. */
+  /* Original rounded page-hop reveal, over a stationary opaque old page.
+     Pause at the fully clipped first frame until critical images are ready. */
   ::view-transition-group(root) { animation: none; }
   ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
-  ::view-transition-new(root) { animation: page-fade .24s ease-out both; mix-blend-mode: normal; }
+  ::view-transition-new(root) { animation: page-hop .58s cubic-bezier(.15,.8,.28,1) both; mix-blend-mode: normal; }
+  :root.awaiting-critical-images::view-transition-new(root) { animation-play-state: paused; }
   .project.arrive,.building-grid article.arrive { animation: page-in .55s cubic-bezier(.2,.7,.2,1) both; }
   :root:not(.page-transitioned) .site-head nav { animation: tabs-in .53s cubic-bezier(.2,1.5,.6,1) both; }
 }
 @keyframes page-in { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes page-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@keyframes page-hop {
+  from { clip-path: inset(100% 0 0 0 round 55% 55% 0 0); transform: translateY(14px); }
+  to { clip-path: inset(0); transform: translateY(0); }
 }
 @keyframes tabs-in { from { transform: translateY(-9px); opacity: .5; } }
 @media (prefers-reduced-motion: reduce), (hover: none) {

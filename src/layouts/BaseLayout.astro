@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Bee from '../components/Bee.astro';
 import Opening from '../components/Opening.astro';
+import { getResponsiveImage, type ResponsiveImageSpec } from '../lib/responsive-images';
 
 interface Props {
   title: string;
@@ -10,6 +11,7 @@ interface Props {
   pageClass: string;
   activePage?: 'work' | 'about' | 'contact';
   showOpening?: boolean;
+  criticalImages?: ResponsiveImageSpec[];
 }
 const {
   title,
@@ -17,21 +19,43 @@ const {
   pageClass,
   activePage,
   showOpening = false,
+  criticalImages = [],
 } = Astro.props;
+const hasOpening = showOpening || criticalImages.length > 0;
+const preloadImages = criticalImages.map(getResponsiveImage);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-opening={hasOpening ? '' : undefined}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content={description}>
 <title>{title}</title>
 <link rel="preload" href="/fonts/fraunces.woff" as="font" type="font/woff" crossorigin="anonymous">
+{preloadImages.map(image => <link rel="preload" as="image" imagesrcset={image.srcset} imagesizes={image.sizes} fetchpriority="high">)}
 <link rel="stylesheet" href="/style.css">
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    if (root.hasAttribute('data-opening')) {
+      // Set before body paint, with an independent escape hatch if motion.js fails.
+      root.classList.add('entry-loading', 'awaiting-critical-images');
+      setTimeout(() => root.classList.remove('entry-loading', 'awaiting-critical-images'), 3200);
+    }
+    // Listen in the head so even a fast native navigation cannot race defer.
+    window.addEventListener('pagereveal', event => {
+      if (!event.viewTransition) return;
+      root.classList.remove('entry-loading');
+      root.classList.add('page-transitioned', 'transition-in-progress');
+      const finish = () => root.classList.remove('transition-in-progress');
+      event.viewTransition.finished.then(finish, finish);
+    });
+  })();
+</script>
 <script is:inline src="/motion.js" defer></script>
 </head>
 <body class={pageClass}>
-{showOpening && <Opening />}
+{hasOpening && <Opening />}
 <a class="skip" href="#main">Skip to content</a>
 <Header activePage={activePage} />
 <main id="main" tabindex="-1">
