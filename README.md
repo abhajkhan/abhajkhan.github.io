@@ -1,6 +1,6 @@
 # Abhaj Khan — Portfolio
 
-Static portfolio built with Astro, using the original vanilla CSS and JavaScript. The existing HTML routes, assets, content, animation behavior and GitHub Pages custom domain are preserved.
+Static portfolio built with Astro, using shared vanilla CSS and JavaScript. The existing HTML routes, assets, content, animation behavior and GitHub Pages custom domain are preserved.
 
 ## Local development
 
@@ -22,7 +22,7 @@ npm run preview
 - `src/pages/`: page-specific titles, themes and content.
 - `src/layouts/BaseLayout.astro`: common document shell, metadata, navigation, content slot, footer and motion script.
 - `src/components/`: shared header, footer, mascot, bee, opening and flower components. The flower pattern and delays are generated from one eight-flower configuration.
-- `public/`: unprocessed original CSS, motion script, images, screenshots, fonts, legacy redirect and CNAME.
+- `public/`: shared CSS, original motion script, images, screenshots, fonts, legacy redirect and CNAME.
 - `dist/`: generated HTML and assets; ignored by Git. Do not edit it directly.
 - `scripts/verify-build.mjs`: verifies output paths, static assets and original domain.
 
@@ -30,6 +30,18 @@ Deployment is performed by GitHub Actions only from `main`; the refactor branch 
 
 ## Migration notes
 
-Phase 2 established static Astro output. Phase 3 extracted the shared document shell and decorative components without changing the original content, styling, navigation states or animation hooks. The audited narrow-screen layout corrections are reserved for Phase 4. The baseline was captured from commit `a90befc36f70df94a9777404c07dc13efc5f35c0` with 96 screenshots, zero capture failures and a clean working tree.
+Phase 2 established static Astro output. Phase 3 extracted the shared document shell and decorative components without changing the original content, styling, navigation states or animation hooks. Phase 4 consolidates the shared styles and fixes the audited narrow-screen header and tablet featured-card layout. The baseline was captured from commit `a90befc36f70df94a9777404c07dc13efc5f35c0` with 96 screenshots, zero capture failures and a clean working tree.
 
 The static build retains `/`, `/work.html`, `/about.html`, `/contact.html`, `/kanakk.html` and the `/projects.html` redirect. To compare visuals, use the existing external Playwright baseline toolkit against the generated `dist/` directory. Keep the original before-capture unchanged.
+
+
+## Shared styling and responsive layout
+
+`public/style.css` is the single shared stylesheet. Its sections contain design tokens and page themes, base layout, typography, navigation, buttons, page-specific styles, case studies, decorative elements, animation and responsive rules. Reuse the defined color, surface, typography and container tokens before introducing new values. Keep page themes on the body classes rather than duplicating page styles.
+
+- Up to 900px: the featured Kanakk project card uses one column.
+- Up to 760px: the existing compact gutters and single-column mobile layouts apply.
+- Up to 370px: the shared header stacks the wordmark over centered navigation, retaining all three links and 44px minimum link height.
+- Short-height and reduced-motion rules preserve the existing compact layout and motion preferences.
+
+These are intentional responsive corrections; other visual changes should be treated as potential regressions. The original flower, bee, portrait and page-transition behavior is unchanged.
