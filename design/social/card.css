@@ -1,0 +1,12 @@
+/* Shared by the 1200x630 social preview templates. See README.md to re-render. */
+@font-face { font-family: Fraunces; src: url("../fonts/fraunces.woff"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: var(--paper); color: #29214a; font: 600 28px/1.4 "Avenir Next", system-ui, sans-serif; }
+body::before { content: ""; position: absolute; inset: 0; background: radial-gradient(#5e4778 1.4px, transparent 2px) 0 0 / 20px 20px; opacity: .09; }
+h1 { font: 800 104px/.92 Fraunces; letter-spacing: -.057em; font-variation-settings: "SOFT" 80, "WONK" 1; }
+em { display: inline-block; position: relative; font-style: normal; color: #6c37a8; transform: rotate(-5deg); }
+em::after { content: ""; position: absolute; inset: auto 0 -.06em .1em; height: .12em; background: #ffad8b; border-radius: 70% 44% 45% 50%; transform: rotate(-3deg); z-index: -1; }
+.copy { position: absolute; left: 76px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px; z-index: 1; }
+.by { display: flex; align-items: center; gap: 14px; font: 800 36px/1 Fraunces; letter-spacing: -.055em; }
+.by img { width: 54px; }
+.note { font-size: 24px; color: #4e4260; }

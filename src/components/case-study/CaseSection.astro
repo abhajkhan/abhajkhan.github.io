@@ -1,0 +1,21 @@
+---
+interface Props {
+  title: string;
+  /** Two columns: prose in the default slot, a CaseFigure in the "media" slot. */
+  split?: boolean;
+}
+const { title, split = false } = Astro.props;
+---
+{split ? (
+  <section class="case-section case-split">
+    <div class="case-prose"><h2>{title}</h2>
+      <slot />
+    </div>
+    <slot name="media" />
+  </section>
+) : (
+  <section class="case-section">
+    <h2>{title}</h2>
+    <slot />
+  </section>
+)}

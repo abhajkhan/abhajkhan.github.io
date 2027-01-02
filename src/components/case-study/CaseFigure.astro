@@ -1,0 +1,26 @@
+---
+import ResponsiveImage from '../ResponsiveImage.astro';
+import type { ResponsiveImageSpec } from '../../lib/responsive-images';
+
+// Each variant pairs its CSS width with the matching responsive sizes. Update
+// both together if the case-study layout in public/style.css changes.
+const variants = {
+  // Tall phone screenshot in the "lead" slot of CaseGallery.
+  phone: { class: 'case-feature-phone', sizes: '(max-width: 760px) min(100vw - 4rem, 20rem), (max-width: 1100px) 36vw, 24rem' },
+  // Landscape detail in the stacked column of CaseGallery.
+  detail: { class: undefined, sizes: '(max-width: 760px) calc(100vw - 4rem), (max-width: 1100px) 48vw, 34rem' },
+  // Narrow screenshot in the "media" slot of a split CaseSection.
+  narrow: { class: 'case-narrow-shot', sizes: '(max-width: 760px) min(100vw - 4rem, 20rem), 22rem' },
+} as const;
+
+interface Props {
+  src: ResponsiveImageSpec['src'];
+  alt: string;
+  /** Accessible name of the link to the original, full-size screenshot. */
+  linkLabel: string;
+  variant: keyof typeof variants;
+}
+const { src, alt, linkLabel, variant } = Astro.props;
+const { class: variantClass, sizes } = variants[variant];
+---
+<figure class:list={['case-feature', variantClass]}><a href={src} aria-label={linkLabel}><ResponsiveImage src={src} alt={alt} loading="lazy" sizes={sizes} /></a><figcaption><slot /></figcaption></figure>

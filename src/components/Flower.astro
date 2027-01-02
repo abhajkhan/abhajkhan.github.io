@@ -1,0 +1,11 @@
+---
+import Bloom from './Bloom.astro';
+interface Props {
+  color: 'pink' | 'yellow' | 'lavender' | 'cream';
+  size: number;
+  stem: number;
+  delay: number;
+}
+const { color, size, stem, delay } = Astro.props;
+---
+<span class="sprig" style={`--size:${size}px;--stem:${stem}px;--delay:${delay.toFixed(2)}s`}><span class="stalk"></span><Bloom color={color} /></span>

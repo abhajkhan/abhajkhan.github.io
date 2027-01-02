@@ -1,0 +1,28 @@
+---
+interface ArchitectureNode {
+  title: string;
+  detail: string;
+}
+export interface ArchitectureLayer {
+  /** One node fills the row; two nodes sit side by side. */
+  nodes: readonly [ArchitectureNode] | readonly [ArchitectureNode, ArchitectureNode];
+  /** Arrow drawn between this layer and the next one. */
+  arrow?: '↓' | '↕';
+}
+interface Props {
+  layers: readonly ArchitectureLayer[];
+}
+const { layers } = Astro.props;
+---
+<div class="case-architecture" role="group" aria-label="Application architecture">
+  {layers.map(({ nodes, arrow }) => {
+    const boxes = nodes.map(({ title, detail }) => <div class="case-arch-node"><strong>{title}</strong><span>{detail}</span></div>);
+    return (
+      <Fragment>
+        {nodes.length > 1 ? <div class="case-arch-pair">{boxes}</div> : boxes}
+        {arrow && <div class="case-arch-arrow" aria-hidden="true">{arrow}</div>}
+      </Fragment>
+    );
+  })}
+  <p><slot /></p>
+</div>

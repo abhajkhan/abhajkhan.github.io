@@ -1,0 +1,55 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import ResponsiveImage from '../components/ResponsiveImage.astro';
+import CaseActions, { type CaseLink } from '../components/case-study/CaseActions.astro';
+import type { ResponsiveImageSpec } from '../lib/responsive-images';
+
+interface HeroShot {
+  src: ResponsiveImageSpec['src'];
+  alt: string;
+}
+interface Props {
+  /** Project name, used for the page title, heading and article label. */
+  name: string;
+  description: string;
+  kicker: string;
+  /** Link back to the project's card on the Work page. */
+  backHref: string;
+  links: readonly CaseLink[];
+  meta: readonly { label: string; value: string }[];
+  desktopShot: HeroShot;
+  mobileShot: HeroShot;
+  heroCaption: string;
+  /** 1200x630 share image; the site's default is used when omitted. */
+  socialImage?: { src: string; alt: string };
+}
+const { name, description, kicker, backHref, links, meta, desktopShot, mobileShot, heroCaption, socialImage } = Astro.props;
+
+// One definition feeds both the <head> preloads and the hero images, so the
+// browser reuses a single request. Sizes follow .case-hero-shots in style.css.
+const desktopHero = { src: desktopShot.src, sizes: '(max-width: 540px) calc(100vw - 4rem), (max-width: 760px) 65vw, (max-width: 1312px) 68vw, 54rem' };
+const mobileHero = { src: mobileShot.src, sizes: '(max-width: 540px) min(100vw - 4rem, 15rem), (max-width: 760px) 25vw, (max-width: 1312px) 22vw, 18rem' };
+---
+<BaseLayout criticalImages={[desktopHero, mobileHero]} title={`${name} — Case Study | Abhaj Khan`} pageClass="page-work page-case" description={description} socialImage={socialImage} socialType="article">
+<section class="case-hero wrap" aria-labelledby="case-title">
+  <a class="case-back text-link" href={backHref} data-astro-prefetch>← All work</a>
+  <p class="kicker">{kicker}</p>
+  <h1 id="case-title">{name}.</h1>
+  <h2 class="case-subtitle"><slot name="subtitle" /></h2>
+  <p class="case-lead"><slot name="lead" /></p>
+  <CaseActions links={links} />
+  <dl class="case-meta">
+    {meta.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+  </dl>
+  <figure class="case-hero-figure">
+    <div class="case-hero-shots">
+      <a href={desktopShot.src} aria-label="View full-size desktop screenshot"><ResponsiveImage {...desktopHero} critical alt={desktopShot.alt} /></a>
+      <a href={mobileShot.src} aria-label="View full-size mobile screenshot"><ResponsiveImage {...mobileHero} critical alt={mobileShot.alt} /></a>
+    </div>
+    <figcaption>{heroCaption}</figcaption>
+  </figure>
+</section>
+<article class="case-body wrap" aria-label={`${name} case study`}>
+  <slot />
+</article>
+</BaseLayout>

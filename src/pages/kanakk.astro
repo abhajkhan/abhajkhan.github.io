@@ -1,0 +1,104 @@
+---
+import CaseStudyLayout from '../layouts/CaseStudyLayout.astro';
+import CaseActions from '../components/case-study/CaseActions.astro';
+import CaseArchitecture from '../components/case-study/CaseArchitecture.astro';
+import CaseDecisions from '../components/case-study/CaseDecisions.astro';
+import CaseFigure from '../components/case-study/CaseFigure.astro';
+import CaseGallery from '../components/case-study/CaseGallery.astro';
+import CaseSection from '../components/case-study/CaseSection.astro';
+import CaseTimeline from '../components/case-study/CaseTimeline.astro';
+
+const appUrl = 'https://abhajkhan.me/kanakk_app/';
+const sourceUrl = 'https://github.com/abhajkhan/kanakk_app';
+const workUrl = '/work.html#kanakk';
+---
+<CaseStudyLayout
+  name="Kanakk"
+  description="Kanakk: a personal finance PWA refined through daily use, modular engineering and transparent cloud synchronization."
+  kicker="Personal product · December 2026"
+  backHref={workUrl}
+  links={[
+    { href: appUrl, label: 'Explore Kanakk ↗' },
+    { href: sourceUrl, label: 'View source ↗' },
+  ]}
+  meta={[
+    { label: 'My role', value: 'Creator & maintainer' },
+    { label: 'Technology', value: 'JavaScript, Firebase, Firestore, PWA' },
+    { label: 'Status', value: 'Live · Ongoing development' },
+  ]}
+  desktopShot={{ src: '/assets/kanakk/11-desktop-table.png', alt: 'Kanakk desktop transaction history, balance totals and filters' }}
+  mobileShot={{ src: '/assets/kanakk/01-mobile-table.png', alt: 'Kanakk mobile transaction history with bottom navigation' }}
+  socialImage={{ src: '/assets/social/kanakk.png', alt: 'Kanakk case study: built for everyday use, refined through everyday use. Kanakk desktop transaction history.' }}
+  heroCaption="Kanakk on desktop and mobile. All screenshots use fictional demo data."
+>
+  <Fragment slot="subtitle">Built for everyday use.<br>Refined through everyday use.</Fragment>
+  <Fragment slot="lead">A lightweight personal finance workspace that grew from a simple expense tracker into a thoughtfully engineered, installable web application. I built it to record my own finances, then improved it through firsthand experience.</Fragment>
+
+  <CaseSection title="From a personal need to a product.">
+    <div class="case-prose">
+      <p>I wanted a straightforward way to record everyday income and expenses, keep different spending contexts separate, and understand where my money was going without navigating a large accounting application.</p>
+      <p>After roughly a week of using Kanakk myself, the small details became more important than adding new features. Which sheet opens when I return? Can I find an older transaction easily? Has a record actually reached the cloud? Those questions shaped the next iterations.</p>
+    </div>
+  </CaseSection>
+
+  <CaseSection title="Design shaped by use.">
+    <div class="case-prose">
+      <p>The active sheet became the main heading instead of the brand name, and the app now remembers the last-used sheet on the same device. Tags belong to individual sheets rather than one global catalogue, so unrelated spending contexts stay separate.</p>
+      <p>Three views support different questions: a searchable transaction history with date and tag filters, a visual breakdown of expenses, and a calendar that reveals the records and spending total for a particular day.</p>
+    </div>
+    <CaseGallery>
+      <CaseFigure slot="lead" variant="phone" src="/assets/kanakk/02-mobile-add.png" alt="Mobile form for adding an income or expense record" linkLabel="View full-size record entry screenshot"><strong>Record.</strong> Add income or expenses with dates, notes and optional tags.</CaseFigure>
+      <CaseFigure variant="detail" src="/assets/kanakk/04-mobile-chart-detail.png" alt="Spending breakdown by coloured tags in a bar chart" linkLabel="View full-size spending chart"><strong>Understand.</strong> See where expenses are concentrated.</CaseFigure>
+      <CaseFigure variant="detail" src="/assets/kanakk/14-desktop-calendar-detail.png" alt="Calendar with a selected date, daily expense total and two transactions" linkLabel="View full-size calendar detail"><strong>Review.</strong> Open a date to see spending and its underlying records.</CaseFigure>
+    </CaseGallery>
+  </CaseSection>
+
+  <CaseSection title="Engineering beyond the interface.">
+    <div class="case-prose"><p>As the application grew, the original single-file implementation was split into feature-based JavaScript modules. The refactor retained the existing data model and static deployment workflow, avoiding the need for a framework, build pipeline or bulk database migration.</p></div>
+    <CaseArchitecture layers={[
+      { nodes: [{ title: 'Browser / installed PWA', detail: 'HTML, CSS and JavaScript modules' }], arrow: '↓' },
+      { nodes: [{ title: 'Shared state & feature modules', detail: 'Sheets, records, filters, views and exports' }], arrow: '↕' },
+      { nodes: [
+        { title: 'Firebase Auth', detail: 'Account identity' },
+        { title: 'Cloud Firestore', detail: 'Realtime records and sheets' },
+      ] },
+    ]}>Snapshot events update application state; a service worker caches local app assets, and browser storage remembers device-local preferences.</CaseArchitecture>
+    <CaseDecisions decisions={[
+      { title: 'Keep old data usable.', body: 'Sheet-specific tags derive from existing records, preserving historical tags without requiring a bulk migration. Edit timestamps no longer change the original order of same-day transactions.' },
+      { title: 'Render less, calculate fully.', body: 'Transaction history renders 50 matching records at a time. The complete snapshot remains in memory so totals, charts and exports include records not yet displayed. This is incremental client-side rendering, not server pagination.' },
+      { title: 'Make destructive actions predictable.', body: 'Sheet deletion queries the server for associated records and deletes in batches, protecting the final sheet and allowing retry if a multi-batch operation fails.' },
+    ]} />
+    <p class="case-source"><a href="https://github.com/abhajkhan/kanakk_app/tree/e1fcf6470c4a1baf37b4c9424f7f18f2fb2cc49a">Explore the reviewed source revision ↗</a></p>
+  </CaseSection>
+
+  <CaseSection split title="Saved locally is not the same as synced.">
+    <p>During daily use, I noticed that an apparently saved transaction did not tell me whether it had reached the server. Connectivity alone could not answer that question.</p>
+    <p>Kanakk now distinguishes cached data, pending writes, offline or unconfirmed data and server-confirmed synchronization. The indicator uses Firestore snapshot metadata and write acknowledgement, rather than simply trusting the browser's network status.</p>
+    <p>Local persistence is best-effort; some operations still require an online connection. The goal is honest feedback, not a promise that everything works offline.</p>
+    <CaseFigure slot="media" variant="narrow" src="/assets/kanakk/07-mobile-sync.png" alt="Account panel explaining server-confirmed synchronization and acknowledged local writes" linkLabel="View full-size synchronization status screenshot">Simulated sync state in the demo environment.</CaseFigure>
+  </CaseSection>
+
+  <CaseSection split title="Make records useful beyond the app.">
+    <p>Kanakk supports CSV import and three export formats: a visual PNG summary, a paginated PDF statement and raw CSV. Reports are generated in the browser without adding a dedicated export library.</p>
+    <p>Canvas produces the visual summaries and image-based PDF pages. Statements reconcile opening and closing balances across a chosen date range, while CSV keeps the transaction data portable. Exports use the complete relevant dataset rather than just the currently visible rows.</p>
+    <CaseFigure slot="media" variant="narrow" src="/assets/kanakk/16-export-dialog-detail.png" alt="Report export dialog with format, date range, tags and transaction summary" linkLabel="View full-size report export screenshot">Report configuration and preview totals.</CaseFigure>
+  </CaseSection>
+
+  <CaseSection title="From first release to daily use.">
+    <CaseTimeline entries={[
+      { datetime: '2026-12-20', date: '20 Dec 2026', title: 'First working release', body: 'Core tracking and installable PWA support.' },
+      { datetime: '2026-12-25', date: '25–26 Dec', title: 'Architecture and data model', body: 'Feature-based modules, automated tests and sheet-scoped tags.' },
+      { datetime: '2026-12-29', date: '29 Dec', title: 'Longer transaction histories', body: 'Custom date ranges and progressive rendering.' },
+      { datetime: '2026-12-31', date: '31 Dec', title: 'Everyday usability', body: 'Daily spending totals, restored sheet context, exports and cloud sync status.' },
+    ]} />
+    <div class="case-prose">
+      <p>I own and maintain the project, define its direction and test its behaviour in everyday use, with AI-assisted development and review. Today Kanakk is publicly accessible and still open to improvement, with an automated Node test suite and a documented development history.</p>
+      <p>My biggest takeaway: a small product becomes more valuable when the engineering decisions follow the real workflow, instead of simply expanding the feature list.</p>
+    </div>
+    <CaseActions class="case-end" links={[
+      { href: appUrl, label: 'Try Kanakk ↗' },
+      { href: sourceUrl, label: 'GitHub ↗' },
+      { href: workUrl, label: 'Back to work', prefetch: true },
+    ]} />
+  </CaseSection>
+</CaseStudyLayout>

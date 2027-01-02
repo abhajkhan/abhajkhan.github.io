@@ -1,0 +1,14 @@
+---
+import { getResponsiveImage, type ResponsiveImageSpec } from '../lib/responsive-images';
+
+interface Props extends ResponsiveImageSpec {
+  alt: string;
+  class?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  critical?: boolean;
+}
+const { src, alt, sizes, class: className, loading, fetchpriority, critical = false } = Astro.props;
+const image = getResponsiveImage({ src, sizes });
+---
+<img class={className} {...image} alt={alt} loading={critical ? 'eager' : loading} fetchpriority={critical ? 'high' : fetchpriority} decoding={critical ? 'sync' : 'async'} data-critical-image={critical ? '' : undefined}>

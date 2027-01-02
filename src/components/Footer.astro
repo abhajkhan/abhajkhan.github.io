@@ -1,0 +1,22 @@
+---
+import Flower from './Flower.astro';
+
+// Repeat the original eight-flower pattern without changing its timing.
+const pattern = [
+  { size: 30, stem: 31, color: 'pink' },
+  { size: 23, stem: 22, color: 'yellow' },
+  { size: 41, stem: 43, color: 'lavender' },
+  { size: 28, stem: 26, color: 'cream' },
+  { size: 35, stem: 36, color: 'pink' },
+  { size: 41, stem: 30, color: 'yellow' },
+  { size: 25, stem: 19, color: 'cream' },
+  { size: 32, stem: 38, color: 'lavender' },
+] as const;
+const flowers = [...pattern, ...pattern];
+---
+<footer class="footer">
+  <div class="bed" aria-hidden="true">
+    {flowers.map((flower, index) => <Flower {...flower} delay={-index * 0.37} />)}
+  </div>
+  <div class="footer-inner wrap"><span>Kerala, India</span><button class="water" type="button" aria-label="Water the flowers" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 30 22" width="28" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h13l-2 11h-9zM23 10c8-6 9 7-1 6M10 12 3 6 1 9l10 7M15 8V5h5"/><path d="M3 2v.1M7 3v.1"/></svg></button><a href="https://github.com/abhajkhan">GitHub</a></div>
+</footer>
