@@ -21,6 +21,27 @@ for (const name of pages) {
     assert.match(html, /<meta[^>]*name="viewport"/, name + ': viewport metadata');
     assert.match(html, /<header\b[^>]*class="site-head wrap"/, name + ': shared header');
     assert.match(html, /<footer\b[^>]*class="footer"/, name + ': footer');
+    // These are the shared layout hooks used by CSS and motion.js.
+    const sharedHooks = [
+      [/<header\b[^>]*class="site-head wrap"/g, 'header'],
+      [/<main\b[^>]*id="main"/g, 'main'],
+      [/<footer\b[^>]*class="footer"/g, 'footer'],
+      [/class="mascot"/g, 'mascot'],
+      [/class="bee"/g, 'bee'],
+      [/class="water"/g, 'watering control'],
+      [/class="bed"/g, 'flower bed'],
+      [/class="skip"/g, 'skip link'],
+    ];
+    for (const [pattern, label] of sharedHooks) {
+      assert.equal([...html.matchAll(pattern)].length, 1, name + ': exactly one ' + label);
+    }
+    assert.equal([...html.matchAll(/class="sprig"/g)].length, 16, name + ': original flower pattern');
+    assert.equal([...html.matchAll(/class="opening"/g)].length, name === 'index.html' ? 1 : 0, name + ': home-only opening');
+    const nav = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0];
+    assert.ok(nav, name + ': navigation');
+    const active = ['work.html', 'about.html', 'contact.html'].includes(name);
+    assert.equal([...nav.matchAll(/aria-current="page"/g)].length, active ? 1 : 0, name + ': active navigation count');
+    if (active) assert.ok(nav.includes('href="/' + name + '" aria-current="page"'), name + ': correct active link');
     assert.match(html, /href="\/style\.css"/, name + ': stylesheet link');
     assert.match(html, /<script\b(?=[^>]*src="\/motion\.js")(?=[^>]*\bdefer\b)[^>]*>/, name + ': deferred animation script');
   }
@@ -44,4 +65,4 @@ for (const file of await walk(publicRoot)) {
   assert.deepEqual(await readFile(resolve(root, name)), await readFile(file), name + ': asset changed during build');
 }
 assert.equal((await readFile(resolve(root, 'CNAME'), 'utf8')).trim(), 'abhajkhan.me');
-console.log('Verified six HTML routes, root-relative links and fragments, original assets, animation script, and custom domain.');
+console.log('Verified six HTML routes, root-relative links and fragments, original assets, shared layout hooks, navigation, animation script, and custom domain.');

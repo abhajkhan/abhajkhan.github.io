@@ -1,0 +1,17 @@
+---
+import Mascot from './Mascot.astro';
+
+interface Props {
+  activePage?: 'work' | 'about' | 'contact';
+}
+const { activePage } = Astro.props;
+const links = [
+  { page: 'work', href: '/work.html', label: 'Work' },
+  { page: 'about', href: '/about.html', label: 'About' },
+  { page: 'contact', href: '/contact.html', label: 'Say hi' },
+] as const;
+---
+<header class="site-head wrap">
+  <a class="wordmark" href="/" aria-label="Abhaj Khan home"><Mascot /><span class="wordmark-name">Abhaj Khan</span></a>
+  <nav aria-label="Main navigation">{links.map(({ page, href, label }) => <a href={href} aria-current={activePage === page ? 'page' : undefined}><span>{label}</span></a>)}</nav>
+</header>
