@@ -1,6 +1,6 @@
 # Portfolio refactor — continuation handover
 
-**Status:** Phases 1–4 complete and the performance/click/animation follow-up is accepted by the owner (2 January 2027). Phase 5 is implemented (`42ca593`) and accepted by the owner (2 January 2027). Phase 5b is accepted. Phase 6 automated QA is complete; the owner's physical-phone check and the Fera link decision remain. Do not start Phase 7 without explicit approval.
+**Status:** Phases 1–4 complete and the performance/click/animation follow-up is accepted by the owner (2 January 2027). Phase 5 is implemented (`42ca593`) and accepted by the owner (2 January 2027). Phase 5b is accepted. Phase 6 is complete and accepted, including the owner's phone check. Phase 7 is prepared: the pull request must not be merged without the owner's explicit approval, because merging deploys.
 
 ## Protected baseline
 
@@ -104,13 +104,21 @@ Results, compared with the accepted Phase 5 build:
 - Browsers: Chromium, Firefox 153 and WebKit 26.5 passed page loads, overflow, fonts, navigation, back, details, watering, bee/portrait, redirect and reduced motion at 1280, 390 and 320px (Chromium through the toolkit and Phase 5b checks). Firefox lacks cross-document transitions and navigates plainly. WebKit ran on Linux, which is not identical to Safari on a device.
 - Failure modes: pages stay usable with slow 3G (about 4 seconds to uncover), failed images, a failed font, a failed `motion.js` (3.5 seconds, by the failsafe) and JavaScript disabled.
 - Keyboard: every control on Home, Work and Kanakk is reachable with a visible outline; the skip link works. Layout shift on Kanakk is 0.
-- External links: all respond except the one below.
-- [ ] **Broken link:** `feragoldanddiamonds.com` on the Work page is not a registered domain (NXDOMAIN from the `.com` registry). Anyone could register it. *Owner: supply the correct address or approve removing the link.*
-- [ ] *Owner:* check on a physical phone, ideally Android and iPhone.
+- External links: all respond, after the Fera correction below.
+- [x] Broken Fera link: `feragoldanddiamonds.com` was not a registered domain. Replaced with `https://feragoldanddiamonds.vercel.app`, supplied by the owner and responding.
+- [x] Physical phone check: confirmed good by the owner.
 
 **Phase 7 — Review and deployment (only after explicit approval):**
 - Review complete diff, confirm all pending Kanakk content remains included and previous branches are preserved. Confirm how to handle original Kanakk PR #1 before merging (migration already contains its source commit).
 - Prepare a PR and deployment plan for user approval. Never merge into `main` or initiate deployment without explicit authorization. `validate.yml` builds `refactor/**`; `deploy-static.yml` deploys only `main`.
+
+**Deployment plan (prepared 2 January 2027; needs the owner's approval to merge):**
+1. Open a PR from `refactor/astro-migration` to `main` and wait for **Validate Astro Portfolio** to pass.
+2. Merge with **Create a merge commit**, not squash or rebase. The branch contains PR #1's commit `a90befc`, so GitHub then marks PR #1 as merged by itself. With a squash it would stay open and need closing by hand.
+3. The merge triggers **Deploy Static Portfolio to Pages**, which builds, verifies and publishes. `main` currently publishes a committed `dist/`; afterwards it is built by the workflow.
+4. Check the live site: all pages, an unknown address for the 404, `/sitemap.xml`, and a shared link preview. Files may be cached for about 10 minutes, so hard refresh.
+5. To roll back, revert the merge commit on `main` (`git revert -m 1 <merge commit>`) and push. That restores the previous `dist/` and workflow, then redeploys them.
+6. Keep the checkpoint, archive and Kanakk branches until the owner decides otherwise.
 
 **Phase 8 — After launch (content and growth; each item separately approved):**
 - [ ] Elxie case study, then Karakkambi, using the Phase 5 components. *Owner: screenshots, role, dates and decisions.*
@@ -145,4 +153,4 @@ Do not overwrite `captures/before`. To inspect the stable code separately, use a
 
 ## Next-chat instruction
 
-Read this handover and current branch HEAD, verify the checkpoint and clean worktree, close the open Phase 6 items with the owner, then prepare Phase 7 only once approved. Keep the approved design and performance behavior. Do not merge or deploy. Report changes, tests, remaining limitations, and local review steps before continuing.
+Read this handover and current branch HEAD, verify the checkpoint and clean worktree, check whether the Phase 7 pull request has been approved and merged, and follow the deployment plan. Start Phase 8 only after launch. Keep the approved design and performance behavior. Do not merge or deploy. Report changes, tests, remaining limitations, and local review steps before continuing.
