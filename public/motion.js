@@ -21,6 +21,7 @@ if (opening && !reducedMotion.matches) {
 // Cross-document view transitions own the first paint. Avoid competing entrance
 // animations, while keeping first-visit and later scroll motion on direct loads.
 let enteringViaTransition = false;
+let leavingPage = false;
 window.addEventListener('pagereveal', event => {
   if (!event.viewTransition) return;
   enteringViaTransition = true;
@@ -43,13 +44,13 @@ let pendingFrame = 0;
 let pointerX = 0;
 let pointerY = 0;
 window.addEventListener('pointermove', event => {
-  if (enteringViaTransition || !finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
+  if (leavingPage || enteringViaTransition || !finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
   pointerX = event.clientX;
   pointerY = event.clientY;
   if (pendingFrame) return;
   pendingFrame = requestAnimationFrame(() => {
     pendingFrame = 0;
-    if (enteringViaTransition) return;
+    if (leavingPage || enteringViaTransition) return;
     const x = pointerX, y = pointerY;
     // Read all geometry before changing styles; coalesce rapid pointer updates.
     const mascotBounds = mascot?.getBoundingClientRect();
@@ -74,7 +75,21 @@ function clearPointer() {
   }
 }
 document.documentElement.addEventListener('pointerleave', clearPointer);
-window.addEventListener('pageswap', clearPointer);
+// Do not mutate the outgoing DOM immediately before the browser captures it.
+window.addEventListener('pageswap', () => {
+  leavingPage = true;
+  cancelAnimationFrame(pendingFrame);
+  pendingFrame = 0;
+});
+window.addEventListener('pagehide', () => {
+  leavingPage = true;
+  cancelAnimationFrame(pendingFrame);
+  pendingFrame = 0;
+});
+window.addEventListener('pageshow', event => {
+  leavingPage = false;
+  if (event.persisted) clearPointer();
+});
 
 water.hidden = false;
 water.addEventListener('click', () => {

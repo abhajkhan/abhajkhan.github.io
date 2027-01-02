@@ -58,8 +58,10 @@ originals remain available at high resolutions. A preview is omitted if larger
 than its original. To refresh previews after replacing an original, rerun the
 dev/build command (or `node scripts/prepare-images.mjs`).
 
-Navigation uses a short native rise/fade transition with an anchored header
-instead of a full-viewport animated clip. The initial home flower and tab
+Navigation uses one short native opacity-only dissolve, retaining the outgoing
+page beneath the new page until the fade finishes. No separate header snapshot
+or moving page edges. Pointer/touch activation suppresses native tap highlight
+and touch-emulated hover motion while preserving keyboard-visible focus. The initial home flower and tab
 entrance, later project reveals, pointer interactions, and reduced-motion
 preference remain supported. Marked internal links use Astro hover/focus
 prefetch; the shared heading font is preloaded.

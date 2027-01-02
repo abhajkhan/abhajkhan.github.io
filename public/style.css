@@ -49,6 +49,11 @@ body::before {
 }
 a { color: inherit; text-underline-offset: .26em; }
 button { font: inherit; }
+/* Avoid a browser-colored flash on touch/pen activation. Keep keyboard
+   focus visible, and preserve selection in copyable prose and email text. */
+a,button,summary { -webkit-tap-highlight-color: transparent; }
+.site-head a,.actions a,.text-link,.footer a,a:has(img) { -webkit-user-select: none; user-select: none; }
+a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:focus-visible) { outline: none; }
 :focus-visible { outline: 3px solid #785067; outline-offset: 5px; }
 h1,h2,h3,p,figure { margin: 0; }
 .wrap { width: min(calc(100% - var(--gutter) - var(--gutter)), var(--content-max)); margin-inline: auto; }
@@ -86,7 +91,9 @@ nav a { text-decoration: none; }
   transform: rotate(-12deg);
   transition: transform .24s cubic-bezier(.2,1.7,.55,1);
 }
-.wordmark:hover .mascot { transform: rotate(12deg) translateY(-3px); }
+@media (hover: hover) and (pointer: fine) {
+  .wordmark:hover .mascot { transform: rotate(12deg) translateY(-3px); }
+}
 .mascot i,.mascot b { background: var(--ink); transform: translate(var(--look-x,0),var(--look-y,0)); }
 .mascot i { width: 4px; height: 6px; border-radius: 50%; }
 .mascot b { width: 7px; height: 3px; border-radius: 0 0 6px 6px; grid-column: span 2; justify-self: center; }
@@ -106,15 +113,20 @@ nav a,nav a:last-child {
 }
 nav a:nth-child(2) { --tilt: 4deg; background: #d8e9a6; }
 nav a:last-child { --tilt: -3deg; background: #ffda94; }
-nav a:hover,nav a:focus-visible { transform: translateY(-4px) rotate(calc(var(--tilt) * -1)) scale(1.06); text-decoration: none; box-shadow: 2px 6px var(--ink); }
+nav a:focus-visible { transform: translateY(-4px) rotate(calc(var(--tilt) * -1)) scale(1.06); text-decoration: none; box-shadow: 2px 6px var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  nav a:hover { transform: translateY(-4px) rotate(calc(var(--tilt) * -1)) scale(1.06); text-decoration: none; box-shadow: 2px 6px var(--ink); }
+}
 nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1.5px; }
 
 /* Actions */
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.5rem; }
 .button,.text-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
 .button { padding: .65rem 1.15rem; color: var(--ink); background: #d5b6f6; border: 1.5px solid var(--ink); box-shadow: 3px 4px var(--ink); border-radius: 50% 43% 47% 42% / 49% 45% 51% 47%; text-decoration: none; transition: transform .22s, background .22s; }
-.button:hover { background: #ffd57e; transform: translateY(-3px) rotate(-4deg); }
-.text-link:hover { text-decoration-thickness: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover { background: #ffd57e; transform: translateY(-3px) rotate(-4deg); }
+  .text-link:hover { text-decoration-thickness: 2px; }
+}
 
 /* Home */
 .page-home main { display: grid; align-items: center; }
@@ -281,8 +293,10 @@ details p { padding-top: .6rem; }
   animation: sway 3.8s ease-in-out var(--delay) infinite alternate;
   transition: rotate .3s cubic-bezier(.2,1.7,.55,1);
 }
-.sprig:hover { rotate: 28deg; }
-.sprig:nth-child(even):hover { rotate: -28deg; }
+@media (hover: hover) and (pointer: fine) {
+  .sprig:hover { rotate: 28deg; }
+  .sprig:nth-child(even):hover { rotate: -28deg; }
+}
 .stalk {
   position: absolute;
   width: 46%;
@@ -334,7 +348,10 @@ details p { padding-top: .6rem; }
 }
 .water[hidden] { display: none; }
 .water svg { transition: transform .23s; }
-.water:hover svg,.water[aria-pressed="true"] svg { transform: rotate(-18deg); }
+.water[aria-pressed="true"] svg { transform: rotate(-18deg); }
+@media (hover: hover) and (pointer: fine) {
+  .water:hover svg { transform: rotate(-18deg); }
+}
 .bee {
   position: fixed;
   inset: 0 auto auto 0;
@@ -361,19 +378,18 @@ details p { padding-top: .6rem; }
 @keyframes sway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  /* Keep the header anchored and use lightweight transform/opacity motion. */
-  .site-head { view-transition-name: site-header; }
-  ::view-transition-group(root),::view-transition-group(site-header) { animation-duration: .34s; }
-  ::view-transition-old(root) { animation: page-out .34s cubic-bezier(.2,.7,.2,1) both; }
-  ::view-transition-new(root) { animation: page-hop .34s cubic-bezier(.2,.7,.2,1) both; }
+  /* One stationary, fully opaque outgoing snapshot under the incoming fade.
+     No separate header snapshot, additive blending or moving page edges. */
+  ::view-transition-group(root) { animation: none; }
+  ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-new(root) { animation: page-fade .24s ease-out both; mix-blend-mode: normal; }
   .project.arrive,.building-grid article.arrive { animation: page-in .55s cubic-bezier(.2,.7,.2,1) both; }
   :root:not(.page-transitioned) .site-head nav { animation: tabs-in .53s cubic-bezier(.2,1.5,.6,1) both; }
 }
 @keyframes page-in { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes page-out { to { opacity: 0; transform: translateY(-4px); } }
-@keyframes page-hop {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes page-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @keyframes tabs-in { from { transform: translateY(-9px); opacity: .5; } }
 @media (prefers-reduced-motion: reduce), (hover: none) {
