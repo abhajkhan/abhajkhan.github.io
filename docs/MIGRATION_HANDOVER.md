@@ -1,0 +1,91 @@
+# Portfolio refactor — continuation handover
+
+**Status:** Phases 1–4 complete and the performance/click/animation follow-up is accepted by the owner (2 January 2027). Start Phase 5 only after reviewing this document and the current repository.
+
+## Protected baseline
+
+- Repository: https://github.com/abhajkhan/abhajkhan.github.io
+- Continue work on `refactor/astro-migration`.
+- Stable checkpoint branch: `checkpoint/astro-phase4-stable` (leave it unchanged).
+- Exact user-verified code commit: `3a4076564c02ea8c4a5ee49655b42a99c9f1eb91`. GitHub Actions **Validate Astro Portfolio** completed successfully for that commit.
+- `main`: `b3a6e934dd6d59bef51200dd32306db18e845b1c`, not changed or deployed by this migration.
+- Pending Kanakk branch: `portfolio/kanakk-case-study` at `a90befc36f70df94a9777404c07dc13efc5f35c0` (original PR #1; preserved). The Astro migration started from this commit, so its case-study work is already included in the migration. Do not overwrite, delete or prematurely merge this branch.
+- Archive branch: `archive/react-portfolio` at `c384288bdeb44a58e0d132a5a35000ba6b758f75`, untouched.
+
+This document is a docs-only addition after the checkpoint. The checkpoint branch is a conventionally frozen reference, not a repository-enforced branch-protection rule; the full commit SHA identifies the exact stable version even if someone later moves a branch.
+
+## Agreed architecture
+
+Astro static multi-page site (Astro 7.5.8, Node.js 24, npm, vanilla CSS/JS, Sharp at build time). No client-side SPA routing, React runtime or new UI framework is needed. Keep GitHub Pages and the existing custom domain `abhajkhan.me`.
+
+- `src/pages/`: index, work, about, contact, kanakk; Astro file-format static output preserves `/`, `/work.html`, `/about.html`, `/contact.html`, `/kanakk.html`. `public/projects.html` remains a legacy redirect.
+- `src/layouts/BaseLayout.astro`: common metadata, header, footer, main slot, flower entrance, image preloads and transition lifecycle.
+- `src/components/`: Header, Footer, Mascot, Bee, Opening, Bloom, Flower, ResponsiveImage.
+- `src/lib/responsive-images.ts`: shared responsive image metadata so preloads and actual image tags match.
+- `public/style.css`: organized shared design tokens, typography, layout, case studies, responsive styles and motion. Preserve Fraunces, palette, illustration style, and existing visual design.
+- `public/motion.js`: vanilla interactions, flower watering, mascot/portrait pointer tracking, bee, project arrival animations, image readiness and navigation lifecycle.
+- `scripts/prepare-images.mjs`: generates responsive lossless WebP previews and manifest in `public/assets/responsive/` and `src/generated/` (both ignored); runs automatically before dev and build. Original JPG/PNG images are preserved, including full-resolution screenshot links.
+- `scripts/verify-build.mjs`: verifies six routes, assets, original links/fragments, shared hooks, navigation state, responsive images and exact critical-image preloads.
+- `dist/` is generated and ignored. Do not edit it directly.
+
+### Stable behavior that must not regress
+
+- Original rounded 580 ms page-hop reveal (not a fade-only transition); stationary opaque outgoing snapshot avoids duplicate-header/repaint artifacts. Browser-native cross-document view transitions, progressively enhanced.
+- Initial sprouting flower entrance on direct visits/reloads of image-bearing pages. Internal navigation uses the rounded reveal, not a redundant opening overlay. Respect reduced motion.
+- Critical Home/About portrait, Work featured Kanakk preview and both Kanakk hero screenshots use matching responsive preloads, eager/high-priority/sync decoding. The flower or rounded reveal holds until critical images decode, up to a two-second timeout (with an independent 3.2-second failsafe). Below-the-fold case-study screenshots remain lazy-loaded.
+- No default touch tap highlight, click-selection artifacts, touch-emulated hover jumps or unwanted pointer focus outline; keyboard-visible focus retained. Desktop hover, bee, mascot, portrait, flower, watering and project interactions remain.
+- <=370px: centered two-row header with three accessible links. <=760px: compact mobile layout. <=900px: featured Kanakk card stacks. Other layout and content retained.
+- Do not replace original animation/visuals with a simpler effect merely to improve a benchmark. Optimize without changing the approved appearance or behavior.
+
+## Completed phases and evidence
+
+1. **Visual baseline:** owner ran Chromium Playwright capture locally: 96 screenshots, zero failures, original branch at `a90befc`. Baseline is outside repo in `/home/abhajkhan/Code/personal-workspace/portfolio-qa/portfolio-visual-baseline/captures/before`. Do not overwrite it. Baseline reports included 320px shared header overflow and cramped featured Kanakk tablet layout.
+2. **Astro migration:** `85dd597`, static historical routes and assets preserved.
+3. **Shared components:** `c16e399`, layout and decorative components extracted.
+4. **CSS/responsiveness:** `484a9c1`, shared stylesheet reorganized and narrow/header/tablet corrections. 5 pages checked across 11 viewport sizes.
+   - `63fa779`: responsive image previews and navigation optimization; 41 lossless resized previews verified.
+   - `8350351`: click-highlight and snapshot glitch fix.
+   - `3a40765`: original rounded reveal restored, flower entrance restored, image preloads and readiness gates. Tested on desktop/mobile with deliberately delayed images, reload, touch, reduced motion and stalled-image fallback. Production build and route verification passed. Owner confirmed the resulting site feels stable.
+
+## Remaining phases (continue in order, stop for owner review at each phase)
+
+**Phase 5 — Reusable case-study architecture (next):**
+- First inspect the current `src/pages/kanakk.astro`, stylesheet and shared image components. Use the actual Kanakk case study as the first implementation; keep all existing content and links, screenshot captions, architecture diagram, metadata, decisions, timeline and accessibility.
+- Extract reusable case-study layout and smaller components where repetition/structure warrants it (e.g. hero/metadata, section wrapper, responsive figure/gallery, decisions/timeline, CTA). Prefer typed props and slots over a large config-driven abstraction or duplicating DOM. Preserve existing HTML/CSS class hooks, image priority and responsive sizing, URLs, layout and page motion; do not invent or rewrite project facts.
+- Make future Elxie/Karakkambi case studies easier to add; do not build or redesign them as part of Phase 5 unless specifically requested.
+- Commit only to `refactor/astro-migration`, build, verify, compare generated output and run browser regression checks. Ask the owner to review before Phase 6.
+
+**Phase 6 — Regression and final QA:**
+- Compare all five pages across original desktop/tablet/mobile/small-mobile viewports using the same external Playwright toolkit and unchanged before baseline. For architecture-only changes, also compare against the phase-4 stable checkpoint to isolate differences.
+- Review header and 320px layout, featured card at tablet sizes, interactions (hover/tap/focus, work details, links, watering, bee/mascot/portrait), original page reveal, direct/reload flower entrance, image readiness (including throttled network and failure fallback), reduced motion, scrolling, navigation and redirect. Check console errors, missing assets, horizontal overflow, accessibility, and all original case-study full-size links.
+- Expected baseline differences are the intended narrow-header and tablet layout corrections plus responsive image raster differences and readiness/transition improvements. Treat unrelated visual changes as regressions. Document findings and user approval.
+
+**Phase 7 — Review and deployment (only after explicit approval):**
+- Review complete diff, confirm all pending Kanakk content remains included and previous branches are preserved. Confirm how to handle original Kanakk PR #1 before merging (migration already contains its source commit).
+- Prepare a PR and deployment plan for user approval. Never merge into `main` or initiate deployment without explicit authorization. `validate.yml` builds `refactor/**`; `deploy-static.yml` deploys only `main`.
+
+## Local commands
+
+From the existing local repository, ensure a clean worktree before starting. Fetch, inspect branch and commit, then fast-forward only:
+
+```bash
+git status --short --branch
+git switch refactor/astro-migration
+git pull --ff-only
+npm ci
+npm run build
+npm run verify:build
+npm run preview
+```
+
+For day-to-day editing use `npm run dev`. Test production transitions and image loading with `npm run preview`; hard refresh when switching versions. Keep the existing QA toolkit outside the website repository. Example from the user's local QA directory (adjust site-dir if the repository path differs):
+
+```bash
+npm run capture -- --site-dir "/home/abhajkhan/Code/personal-workspace/abhajkhan.github.io/dist" --phase after --output captures/phase5
+```
+
+Do not overwrite `captures/before`. To inspect the stable code separately, use a separate Git worktree from the immutable commit or the checkpoint branch; never reset the active migration or user work.
+
+## Next-chat instruction
+
+Read this handover and current branch HEAD, verify the checkpoint and clean worktree, then implement Phase 5 only. Keep the approved design and performance behavior. Do not merge or deploy. Report changes, tests, remaining limitations, and local review steps before continuing.
