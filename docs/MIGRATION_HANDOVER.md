@@ -1,6 +1,6 @@
 # Portfolio refactor — continuation handover
 
-**Status:** Phases 1–4 complete and the performance/click/animation follow-up is accepted by the owner (2 January 2027). Phase 5 is implemented and awaiting owner review. Do not start Phase 6 until it is approved.
+**Status:** Phases 1–4 complete and the performance/click/animation follow-up is accepted by the owner (2 January 2027). Phase 5 is implemented (`42ca593`) and accepted by the owner (2 January 2027). Next: Phase 5b.
 
 ## Protected baseline
 
@@ -47,7 +47,7 @@ Astro static multi-page site (Astro 7.5.8, Node.js 24, npm, vanilla CSS/JS, Shar
    - `8350351`: click-highlight and snapshot glitch fix.
    - `3a40765`: original rounded reveal restored, flower entrance restored, image preloads and readiness gates. Tested on desktop/mobile with deliberately delayed images, reload, touch, reduced motion and stalled-image fallback. Production build and route verification passed. Owner confirmed the resulting site feels stable.
 
-5. **Reusable case studies (awaiting owner review):** `CaseStudyLayout.astro` and seven components in `src/components/case-study/`; Kanakk is the first implementation and the README explains how to add another.
+5. **Reusable case studies (accepted):** `CaseStudyLayout.astro` and seven components in `src/components/case-study/`; Kanakk is the first implementation and the README explains how to add another.
    - Generated output versus the checkpoint: the other pages are byte-identical; `kanakk.html` has the same elements, attributes and text and differs only in whitespace between block elements. No CSS or `motion.js` changes.
    - Kanakk matched the checkpoint in geometry, selected image sources and pixels at 15 widths from 320 to 1920px. Flower entrance, 580 ms reveal, critical-image requests, stalled-image fallback, reduced motion, watering and full-size links behaved the same.
    - External toolkit: it reports 5 failures on both the checkpoint and Phase 5 ("Expected first-visit opening animation was not available" on Home), so it yields 91 rather than 96 images. It also has small run-to-run pixel noise; capture the checkpoint twice to identify it. Resolve or account for both in Phase 6.
@@ -60,7 +60,35 @@ Astro static multi-page site (Astro 7.5.8, Node.js 24, npm, vanilla CSS/JS, Shar
 - Make future Elxie/Karakkambi case studies easier to add; do not build or redesign them as part of Phase 5 unless specifically requested.
 - Commit only to `refactor/astro-migration`, build, verify, compare generated output and run browser regression checks. Ask the owner to review before Phase 6.
 
+**Phase 5b — Pre-launch improvements (next; proposed from the 2 January 2027 audit):**
+
+No visible redesign. Done before Phase 6 so the full regression pass runs once. Items marked *owner* need a decision or asset first.
+
+Sharing and search:
+- [ ] Add canonical URLs, Open Graph and Twitter card metadata in `BaseLayout`. No page has them, except the canonical on the `projects.html` redirect.
+- [ ] Social preview image, 1200x630, for the site and for Kanakk. *Owner: approve the artwork.*
+- [ ] Favicon and touch icon; none exists and `/favicon.ico` returns 404. *Owner: mascot or initials.*
+- [ ] Unique descriptions for Work, About and Contact, which currently share the Home description. *Owner: approve wording.*
+- [ ] `sitemap.xml` and `robots.txt`, excluding the legacy redirect.
+- [ ] Person structured data on Home, using only facts already on the site.
+- [ ] A 404 page in the site's style with links home and to Work.
+
+Accessibility (automated axe audit: one confirmed violation, on Work):
+- [ ] Fix the Work heading order: project cards go from `h1` to `h3`. Change the level, keep the appearance.
+- [ ] Give the case-study architecture diagram a role that permits its `aria-label`.
+- [ ] Enlarge small tap areas without moving the layout: project links inside Work details (19px high), the footer GitHub link (22px), the mobile wordmark (23px) and the Kanakk source link (16px).
+- [ ] Manually check the contrast axe could not determine on Work and Kanakk.
+
+Performance:
+- [ ] Serve Fraunces as WOFF2, retaining all four axes. It is the largest asset every page loads: 246 KB now, 195 KB as lossless WOFF2, or about 125 KB limited to Latin characters and the symbols in use. Update the preload and compare headings pixel by pixel.
+
+Tooling:
+- [ ] Add `astro check` to the validation workflow; `astro build` does not check component props. Phase 5 passed it with zero errors in a scratch copy.
+- [ ] Update the external QA toolkit's Home opening check, which fails on the checkpoint too, and let it tolerate known animation noise. Keep `captures/before` unchanged.
+- [ ] Track the 5 `npm audit` findings (2 high, 3 moderate), all through Astro's `svgo` dependency. They affect the build tool, not the published static files. 7.5.8 is the latest Astro release, so wait for an upstream fix; do not run `npm audit fix --force`, which downgrades Astro to 5.15.9.
+
 **Phase 6 — Regression and final QA:**
+- Also test Firefox, Safari/WebKit and a physical phone; checks so far used Chromium only. Cross-document transitions are progressive, so confirm the fallback navigation is clean.
 - Compare all five pages across original desktop/tablet/mobile/small-mobile viewports using the same external Playwright toolkit and unchanged before baseline. For architecture-only changes, also compare against the phase-4 stable checkpoint to isolate differences.
 - Review header and 320px layout, featured card at tablet sizes, interactions (hover/tap/focus, work details, links, watering, bee/mascot/portrait), original page reveal, direct/reload flower entrance, image readiness (including throttled network and failure fallback), reduced motion, scrolling, navigation and redirect. Check console errors, missing assets, horizontal overflow, accessibility, and all original case-study full-size links.
 - Expected baseline differences are the intended narrow-header and tablet layout corrections plus responsive image raster differences and readiness/transition improvements. Treat unrelated visual changes as regressions. Document findings and user approval.
@@ -68,6 +96,15 @@ Astro static multi-page site (Astro 7.5.8, Node.js 24, npm, vanilla CSS/JS, Shar
 **Phase 7 — Review and deployment (only after explicit approval):**
 - Review complete diff, confirm all pending Kanakk content remains included and previous branches are preserved. Confirm how to handle original Kanakk PR #1 before merging (migration already contains its source commit).
 - Prepare a PR and deployment plan for user approval. Never merge into `main` or initiate deployment without explicit authorization. `validate.yml` builds `refactor/**`; `deploy-static.yml` deploys only `main`.
+
+**Phase 8 — After launch (content and growth; each item separately approved):**
+- [ ] Elxie case study, then Karakkambi, using the Phase 5 components. *Owner: screenshots, role, dates and decisions.*
+- [ ] Haajar: add a link or screenshots; it currently has neither.
+- [ ] Hestia: expand the single-sentence entry or remove it. *Owner: decide.*
+- [ ] Refresh "What's next" as Academic Companion and Alpha Company progress.
+- [ ] Consider testimonials or measured outcomes, only if real and permitted.
+- [ ] Consider privacy-friendly analytics. *Owner: decide whether to have any.*
+- [ ] Submit the sitemap to Google Search Console. *Owner: account access.*
 
 ## Local commands
 
@@ -93,4 +130,4 @@ Do not overwrite `captures/before`. To inspect the stable code separately, use a
 
 ## Next-chat instruction
 
-Read this handover and current branch HEAD, verify the checkpoint and clean worktree, confirm the owner has approved Phase 5, then carry out Phase 6 only. Keep the approved design and performance behavior. Do not merge or deploy. Report changes, tests, remaining limitations, and local review steps before continuing.
+Read this handover and current branch HEAD, verify the checkpoint and clean worktree, then carry out Phase 5b only, asking the owner about the items marked *owner*. Keep the approved design and performance behavior. Do not merge or deploy. Report changes, tests, remaining limitations, and local review steps before continuing.
