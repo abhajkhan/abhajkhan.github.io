@@ -20,16 +20,18 @@ interface Props {
 }
 const {
   title,
-  description = 'Abhaj Khan builds websites and custom software that make everyday work easier.',
+  description = 'I build websites and custom software that make everyday work easier.',
   pageClass,
   activePage,
   showOpening = false,
   criticalImages = [],
-  socialImage = { src: '/assets/social/site.png', alt: 'Abhaj Khan: I make the hard parts feel simple. Cartoon portrait of Abhaj.' },
+  socialImage = { src: '/assets/social/site.png', alt: 'I make the hard parts feel simple. Cartoon portrait with glasses and a pink patterned shirt.' },
   socialType = 'website',
   noindex = false,
 } = Astro.props;
 const hasOpening = showOpening || criticalImages.length > 0;
+// Link previews already show the site name, so do not repeat it in the title.
+const socialTitle = title.replace(/ \| Abhaj Khan$/, '');
 const canonical = new URL(Astro.url.pathname.replace(/index\.html$/, ''), Astro.site).href;
 const socialImageUrl = new URL(socialImage.src, Astro.site).href;
 const preloadImages = criticalImages.map(getResponsiveImage);
@@ -47,7 +49,7 @@ const preloadImages = criticalImages.map(getResponsiveImage);
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="Abhaj Khan">
 <meta property="og:type" content={socialType}>
-<meta property="og:title" content={title}>
+<meta property="og:title" content={socialTitle}>
 <meta property="og:description" content={description}>
 {!noindex && <meta property="og:url" content={canonical}>}
 <meta property="og:image" content={socialImageUrl}>

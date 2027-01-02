@@ -77,7 +77,8 @@ page; the layout and components own the markup, class hooks and image sizes.
 ## Metadata, icons and font
 
 `BaseLayout` writes the canonical URL, sharing metadata and icons. Give each
-page its own `description`; the build check rejects duplicates. The sitemap
+page its own `description`, written in first person without repeating the
+name; the build check rejects duplicates. The sitemap
 lists every page in `src/pages/` except the 404.
 
 `design/` holds sources that are not published: the social card templates and
