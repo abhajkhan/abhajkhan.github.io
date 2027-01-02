@@ -1,6 +1,6 @@
 # Portfolio refactor — continuation handover
 
-**Status:** Phases 1–4 complete and the performance/click/animation follow-up is accepted by the owner (2 January 2027). Phase 5 is implemented (`42ca593`) and accepted by the owner (2 January 2027). Phase 5b is implemented and awaiting owner review. Do not start Phase 6 until it is approved.
+**Status:** Phases 1–4 complete and the performance/click/animation follow-up is accepted by the owner (2 January 2027). Phase 5 is implemented (`42ca593`) and accepted by the owner (2 January 2027). Phase 5b is accepted. Phase 6 automated QA is complete; the owner's physical-phone check and the Fera link decision remain. Do not start Phase 7 without explicit approval.
 
 ## Protected baseline
 
@@ -60,7 +60,7 @@ Astro static multi-page site (Astro 7.5.8, Node.js 24, npm, vanilla CSS/JS, Shar
 - Make future Elxie/Karakkambi case studies easier to add; do not build or redesign them as part of Phase 5 unless specifically requested.
 - Commit only to `refactor/astro-migration`, build, verify, compare generated output and run browser regression checks. Ask the owner to review before Phase 6.
 
-**Phase 5b — Pre-launch improvements (implemented; awaiting owner review):**
+**Phase 5b — Pre-launch improvements (implemented and accepted):**
 
 No visible redesign. Done before Phase 6 so the full regression pass runs once. Items marked *owner* need a decision or asset first.
 
@@ -90,7 +90,7 @@ Tooling:
 Results, compared with the accepted Phase 5 build:
 - Font: 246 KB to 125 KB, using the Latin subset. The complete original is in `design/fonts/`.
 - The axe audit reports no violations on any page, including the new 404, at 390 and 1280px. The remaining contrast items were decorative symbols or dark text on a light background.
-- Owner to confirm: share images, mascot favicon, the 404 wording, and the Work, About and Contact descriptions.
+- Copy is in first person and does not repeat the owner's name, at the owner's request.
 - QA toolkit: 96 captures with no failures on both builds. It now waits for the flower entrance to finish and accepts `--viewport <id>` so viewports can run in parallel. The previous script is kept beside it as `capture.original.mjs`.
 
 **Phase 6 — Regression and final QA:**
@@ -98,6 +98,15 @@ Results, compared with the accepted Phase 5 build:
 - Compare all five pages across original desktop/tablet/mobile/small-mobile viewports using the same external Playwright toolkit and unchanged before baseline. For architecture-only changes, also compare against the phase-4 stable checkpoint to isolate differences.
 - Review header and 320px layout, featured card at tablet sizes, interactions (hover/tap/focus, work details, links, watering, bee/mascot/portrait), original page reveal, direct/reload flower entrance, image readiness (including throttled network and failure fallback), reduced motion, scrolling, navigation and redirect. Check console errors, missing assets, horizontal overflow, accessibility, and all original case-study full-size links.
 - Expected baseline differences are the intended narrow-header and tablet layout corrections plus responsive image raster differences and readiness/transition improvements. Treat unrelated visual changes as regressions. Document findings and user approval.
+
+**Phase 6 results (2 January 2027, commit `1e8717c`):**
+- Visual: 96 captures, no failures. Against the untouched original baseline, the large differences are the intended 320px header and tablet card layouts; the rest are resampled images and small edge differences. Against Phase 5 the only differences were pointer position, a 2px scroll offset and edge noise.
+- Browsers: Chromium, Firefox 153 and WebKit 26.5 passed page loads, overflow, fonts, navigation, back, details, watering, bee/portrait, redirect and reduced motion at 1280, 390 and 320px (Chromium through the toolkit and Phase 5b checks). Firefox lacks cross-document transitions and navigates plainly. WebKit ran on Linux, which is not identical to Safari on a device.
+- Failure modes: pages stay usable with slow 3G (about 4 seconds to uncover), failed images, a failed font, a failed `motion.js` (3.5 seconds, by the failsafe) and JavaScript disabled.
+- Keyboard: every control on Home, Work and Kanakk is reachable with a visible outline; the skip link works. Layout shift on Kanakk is 0.
+- External links: all respond except the one below.
+- [ ] **Broken link:** `feragoldanddiamonds.com` on the Work page is not a registered domain (NXDOMAIN from the `.com` registry). Anyone could register it. *Owner: supply the correct address or approve removing the link.*
+- [ ] *Owner:* check on a physical phone, ideally Android and iPhone.
 
 **Phase 7 — Review and deployment (only after explicit approval):**
 - Review complete diff, confirm all pending Kanakk content remains included and previous branches are preserved. Confirm how to handle original Kanakk PR #1 before merging (migration already contains its source commit).
@@ -136,4 +145,4 @@ Do not overwrite `captures/before`. To inspect the stable code separately, use a
 
 ## Next-chat instruction
 
-Read this handover and current branch HEAD, verify the checkpoint and clean worktree, confirm the owner has approved Phase 5b, then carry out Phase 6 only. Keep the approved design and performance behavior. Do not merge or deploy. Report changes, tests, remaining limitations, and local review steps before continuing.
+Read this handover and current branch HEAD, verify the checkpoint and clean worktree, close the open Phase 6 items with the owner, then prepare Phase 7 only once approved. Keep the approved design and performance behavior. Do not merge or deploy. Report changes, tests, remaining limitations, and local review steps before continuing.
