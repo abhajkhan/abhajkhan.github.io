@@ -21,6 +21,8 @@ npm run preview
 
 - `src/pages/`: page-specific titles, themes and content.
 - `src/layouts/BaseLayout.astro`: common document shell, metadata, navigation, content slot, footer and motion script.
+- `src/layouts/CaseStudyLayout.astro`: case-study hero, metadata, critical screenshots and article body on top of the base layout.
+- `src/components/case-study/`: case-study building blocks (see below).
 - `src/components/`: shared header, footer, mascot, bee, opening and flower components. The flower pattern and delays are generated from one eight-flower configuration.
 - `public/`: shared CSS, original motion script, images, screenshots, fonts, legacy redirect and CNAME.
 - `dist/`: generated HTML and assets; ignored by Git. Do not edit it directly.
@@ -45,6 +47,30 @@ The static build retains `/`, `/work.html`, `/about.html`, `/contact.html`, `/ka
 - Short-height and reduced-motion rules preserve the existing compact layout and motion preferences.
 
 These are intentional responsive corrections; other visual changes should be treated as potential regressions. The flower, bee, portrait and original rounded page-transition effect remain part of the design.
+
+## Adding a case study
+
+`src/pages/kanakk.astro` is the reference implementation. Content stays in the
+page; the layout and components own the markup, class hooks and image sizes.
+
+1. Put the original screenshots in `public/assets/<project>/`.
+2. Create `src/pages/<project>.astro` with `CaseStudyLayout`, which takes the
+   project name, metadata, links and two hero screenshots as props, and the
+   subtitle and lead as slots. It preloads the hero images automatically.
+3. Compose the body from the components below. Ordinary prose goes in
+   `<div class="case-prose">`; a split section supplies that wrapper itself.
+4. Add the page to `caseStudies` in `scripts/verify-build.mjs`, and link to it
+   from the Work page.
+
+| Component | Purpose |
+| --- | --- |
+| `CaseSection` | Titled section; `split` adds a `media` slot beside the prose |
+| `CaseFigure` | Lazy-loaded screenshot, full-size link and caption; `variant` is `phone`, `detail` or `narrow` |
+| `CaseGallery` | A `lead` phone figure beside stacked `detail` figures |
+| `CaseArchitecture` | Layered diagram with one or two nodes per row |
+| `CaseDecisions` | Engineering decisions |
+| `CaseTimeline` | Dated milestones |
+| `CaseActions` | Primary button followed by text links |
 
 ## Performance and image previews
 

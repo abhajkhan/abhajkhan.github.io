@@ -1,0 +1,17 @@
+---
+export interface TimelineEntry {
+  /** Machine-readable date, e.g. 2026-12-20. */
+  datetime: string;
+  /** Date as shown to the reader, e.g. "25–26 Dec". */
+  date: string;
+  title: string;
+  body: string;
+}
+interface Props {
+  entries: readonly TimelineEntry[];
+}
+const { entries } = Astro.props;
+---
+<ol class="case-timeline">
+  {entries.map(({ datetime, date, title, body }) => <li><time datetime={datetime}>{date}</time><div><h3>{title}</h3><p>{body}</p></div></li>)}
+</ol>

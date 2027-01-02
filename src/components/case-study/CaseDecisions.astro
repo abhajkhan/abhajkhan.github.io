@@ -1,0 +1,13 @@
+---
+export interface CaseDecision {
+  title: string;
+  body: string;
+}
+interface Props {
+  decisions: readonly CaseDecision[];
+}
+const { decisions } = Astro.props;
+---
+<div class="case-decisions">
+  {decisions.map(({ title, body }) => <div><h3>{title}</h3><p>{body}</p></div>)}
+</div>

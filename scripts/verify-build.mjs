@@ -3,9 +3,11 @@ import { resolve, relative, sep } from 'node:path';
 import assert from 'node:assert/strict';
 
 const root = resolve('dist');
-const pages = ['index.html', 'work.html', 'about.html', 'contact.html', 'kanakk.html', 'projects.html'];
+// Pages built with CaseStudyLayout. Add new case studies here.
+const caseStudies = ['kanakk.html'];
+const pages = ['index.html', 'work.html', 'about.html', 'contact.html', 'projects.html', ...caseStudies];
 const publicRoot = resolve('public');
-const criticalCounts = { 'index.html': 1, 'work.html': 1, 'about.html': 1, 'kanakk.html': 2, 'contact.html': 0, 'projects.html': 0 };
+const criticalCounts = { 'index.html': 1, 'work.html': 1, 'about.html': 1, 'contact.html': 0, 'projects.html': 0, ...Object.fromEntries(caseStudies.map(name => [name, 2])) };
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   return (await Promise.all(entries.map(e => {
@@ -45,6 +47,25 @@ for (const name of pages) {
     if (active) assert.ok(nav.includes('href="/' + name + '" aria-current="page"'), name + ': correct active link');
     assert.match(html, /href="\/style\.css"/, name + ': stylesheet link');
     assert.match(html, /<script\b(?=[^>]*src="\/motion\.js")(?=[^>]*\bdefer\b)[^>]*>/, name + ': deferred animation script');
+  }
+  if (caseStudies.includes(name)) {
+    for (const [pattern, label] of [
+      [/<body\b[^>]*class="page-work page-case"/g, 'case-study theme'],
+      [/<h1\b[^>]*id="case-title"/g, 'case-study heading'],
+      [/<dl\b[^>]*class="case-meta"/g, 'case-study metadata'],
+      [/<article\b[^>]*class="case-body wrap"/g, 'case-study body'],
+    ]) {
+      assert.equal([...html.matchAll(pattern)].length, 1, name + ': exactly one ' + label);
+    }
+    // Every screenshot links to its own original, and only the hero is eager.
+    const shots = [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*aria-label="[^"]+"[^>]*>\s*(<img\b[^>]*>)/g)];
+    const images = [...html.matchAll(/<img\b[^>]*>/g)];
+    assert.equal(shots.length, images.length, name + ': every screenshot has a labelled full-size link');
+    for (const [, href, tag] of shots) {
+      assert.ok(tag.includes('src="' + href + '"'), name + ': full-size link matches ' + href);
+      assert.match(tag, /\balt="[^"]+"/, name + ': alternative text for ' + href);
+      if (!tag.includes('data-critical-image')) assert.match(tag, /\bloading="lazy"/, name + ': lazy loading for ' + href);
+    }
   }
   // Critical images must be preloaded with exactly the same responsive
   // candidates and sizes so the browser can reuse one request.
@@ -98,4 +119,4 @@ for (const file of await walk(publicRoot)) {
   assert.deepEqual(await readFile(resolve(root, name)), await readFile(file), name + ': asset changed during build');
 }
 assert.equal((await readFile(resolve(root, 'CNAME'), 'utf8')).trim(), 'abhajkhan.me');
-console.log('Verified six HTML routes, root-relative links and fragments, original assets, responsive image candidates, shared layout hooks, navigation, animation script, and custom domain.');
+console.log('Verified ' + pages.length + ' HTML routes, case-study structure, root-relative links and fragments, original assets, responsive image candidates, shared layout hooks, navigation, animation script, and custom domain.');

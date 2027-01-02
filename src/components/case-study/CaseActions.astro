@@ -1,0 +1,15 @@
+---
+export interface CaseLink {
+  href: string;
+  label: string;
+  /** Set for same-site pages so Astro prefetches them on hover/focus. */
+  prefetch?: boolean;
+}
+interface Props {
+  /** The first link is the primary button; the rest are text links. */
+  links: readonly CaseLink[];
+  class?: string;
+}
+const { links, class: className } = Astro.props;
+---
+<div class:list={['actions', className]}>{links.map(({ href, label, prefetch }, index) => <a class={index === 0 ? 'button' : 'text-link'} href={href} data-astro-prefetch={prefetch ? '' : undefined}>{label}</a>)}</div>

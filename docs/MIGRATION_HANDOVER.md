@@ -1,6 +1,6 @@
 # Portfolio refactor — continuation handover
 
-**Status:** Phases 1–4 complete and the performance/click/animation follow-up is accepted by the owner (2 January 2027). Start Phase 5 only after reviewing this document and the current repository.
+**Status:** Phases 1–4 complete and the performance/click/animation follow-up is accepted by the owner (2 January 2027). Phase 5 is implemented and awaiting owner review. Do not start Phase 6 until it is approved.
 
 ## Protected baseline
 
@@ -47,9 +47,14 @@ Astro static multi-page site (Astro 7.5.8, Node.js 24, npm, vanilla CSS/JS, Shar
    - `8350351`: click-highlight and snapshot glitch fix.
    - `3a40765`: original rounded reveal restored, flower entrance restored, image preloads and readiness gates. Tested on desktop/mobile with deliberately delayed images, reload, touch, reduced motion and stalled-image fallback. Production build and route verification passed. Owner confirmed the resulting site feels stable.
 
+5. **Reusable case studies (awaiting owner review):** `CaseStudyLayout.astro` and seven components in `src/components/case-study/`; Kanakk is the first implementation and the README explains how to add another.
+   - Generated output versus the checkpoint: the other pages are byte-identical; `kanakk.html` has the same elements, attributes and text and differs only in whitespace between block elements. No CSS or `motion.js` changes.
+   - Kanakk matched the checkpoint in geometry, selected image sources and pixels at 15 widths from 320 to 1920px. Flower entrance, 580 ms reveal, critical-image requests, stalled-image fallback, reduced motion, watering and full-size links behaved the same.
+   - External toolkit: it reports 5 failures on both the checkpoint and Phase 5 ("Expected first-visit opening animation was not available" on Home), so it yields 91 rather than 96 images. It also has small run-to-run pixel noise; capture the checkpoint twice to identify it. Resolve or account for both in Phase 6.
+
 ## Remaining phases (continue in order, stop for owner review at each phase)
 
-**Phase 5 — Reusable case-study architecture (next):**
+**Phase 5 — Reusable case-study architecture (implemented; original brief):**
 - First inspect the current `src/pages/kanakk.astro`, stylesheet and shared image components. Use the actual Kanakk case study as the first implementation; keep all existing content and links, screenshot captions, architecture diagram, metadata, decisions, timeline and accessibility.
 - Extract reusable case-study layout and smaller components where repetition/structure warrants it (e.g. hero/metadata, section wrapper, responsive figure/gallery, decisions/timeline, CTA). Prefer typed props and slots over a large config-driven abstraction or duplicating DOM. Preserve existing HTML/CSS class hooks, image priority and responsive sizing, URLs, layout and page motion; do not invent or rewrite project facts.
 - Make future Elxie/Karakkambi case studies easier to add; do not build or redesign them as part of Phase 5 unless specifically requested.
@@ -88,4 +93,4 @@ Do not overwrite `captures/before`. To inspect the stable code separately, use a
 
 ## Next-chat instruction
 
-Read this handover and current branch HEAD, verify the checkpoint and clean worktree, then implement Phase 5 only. Keep the approved design and performance behavior. Do not merge or deploy. Report changes, tests, remaining limitations, and local review steps before continuing.
+Read this handover and current branch HEAD, verify the checkpoint and clean worktree, confirm the owner has approved Phase 5, then carry out Phase 6 only. Keep the approved design and performance behavior. Do not merge or deploy. Report changes, tests, remaining limitations, and local review steps before continuing.
